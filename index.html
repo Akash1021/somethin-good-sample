@@ -1,0 +1,3200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#fff0f5">
+    <meta name="description" content="A little birthday surprise made just for Nega.">
+    <meta property="og:title" content="For Nega 💗 | A Little Birthday Surprise">
+    <meta property="og:description" content="Open it up, a tiny corner of the internet made just for you.">
+    <meta property="og:type" content="website">
+
+    <title>For Nega 💗 | A Little Birthday Surprise</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>document.documentElement.classList.add("js");</script>
+
+    <style>
+        :root {
+            --pink: #ff70a6;
+            --dark-pink: #e84383;
+            --light-pink: #fff0f5;
+            --soft-pink: #ffe0eb;
+            --text: #593344;
+            --muted: #8a5c70;
+            --white: #ffffff;
+            --ease: cubic-bezier(.2, .8, .2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 24px;
+            scrollbar-gutter: stable;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        html.lb-open { overflow: hidden; }
+
+        /* while a photo is open, stop everything animating behind it */
+        html.lb-open nav { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+        html.lb-open .floating,
+        html.lb-open .ticker-track,
+        html.lb-open .sticker,
+        html.lb-open .big-play,
+        html.lb-open .big-play::after,
+        html.lb-open .scroll-cue,
+        html.lb-open .envelope-btn,
+        html.lb-open .cake-wrap svg,
+        html.lb-open .flame,
+        html.lb-open .tv-cover::before,
+        html.lb-open .idle-badge,
+        html.lb-open .sparkles i,
+        html.lb-open .stage.playing .slide[data-pos="0"] { animation-play-state: paused; }
+
+        body {
+            font-family: 'Poppins', system-ui, sans-serif;
+            background: var(--light-pink);
+            color: var(--text);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body.locked { overflow: hidden; }
+
+        button { font-family: inherit; }
+
+        :focus-visible {
+            outline: 3px solid var(--dark-pink);
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        /* ---------- SCROLL PROGRESS ---------- */
+
+        .progress {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 3px;
+            z-index: 300;
+            background: linear-gradient(90deg, var(--pink), var(--dark-pink));
+            transform: scaleX(0);
+            transform-origin: left;
+            will-change: transform;
+        }
+
+        /* ---------- INTRO ---------- */
+
+        .intro-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #100d19;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            transition: background 1s ease, opacity 1s ease, visibility 1s ease;
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            transition: opacity .8s ease;
+        }
+
+        .stars i {
+            position: absolute;
+            width: 3px; height: 3px;
+            border-radius: 50%;
+            background: #fff;
+            opacity: .6;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: .15; transform: scale(.8); }
+            50% { opacity: .9; transform: scale(1.3); }
+        }
+
+        .intro-screen.lit .stars { opacity: 0; }
+
+        .intro-content {
+            position: relative;
+            max-width: 500px;
+            transition: transform .8s ease, opacity .8s ease;
+        }
+
+        .moon {
+            font-size: 65px;
+            margin-bottom: 25px;
+            animation: bob 3s ease-in-out infinite;
+        }
+
+        .intro-screen h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(30px, 6vw, 48px);
+            margin-bottom: 12px;
+        }
+
+        .intro-screen p {
+            color: #d9cbd9;
+            font-size: 14px;
+            margin-bottom: 30px;
+            transition: color .6s ease;
+        }
+
+        .light-button {
+            width: 78px; height: 78px;
+            border: 1px solid rgba(255,255,255,.5);
+            border-radius: 50%;
+            background: rgba(255,255,255,.1);
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            animation: glow 2.2s ease-in-out infinite;
+            transition: transform .3s ease, background .3s ease, box-shadow .3s ease;
+        }
+
+        .light-button:hover {
+            background: var(--pink);
+            transform: scale(1.12);
+            box-shadow: 0 0 35px #ff70a6;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,112,166,.45); }
+            50% { box-shadow: 0 0 0 16px rgba(255,112,166,0); }
+        }
+
+        .intro-screen.lit { background: #fff0f5; color: var(--dark-pink); }
+        .intro-screen.lit p { color: #9c6078; }
+        .intro-screen.lit .light-button { background: var(--pink); border-color: var(--pink); animation: none; }
+
+        .intro-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+        .intro-screen.hide .intro-content { transform: scale(1.1); opacity: 0; }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* ---------- NAV ---------- */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 15px;
+            background: rgba(255,255,255,.88);
+            -webkit-backdrop-filter: blur(15px);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 3px 18px rgba(200,80,130,.08);
+            transition: transform .55s var(--ease), opacity .4s ease, box-shadow .4s ease;
+            will-change: transform;
+        }
+
+        nav.nav-hidden {
+            transform: translateY(-115%);
+            opacity: 0;
+            box-shadow: none;
+            pointer-events: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 50px;
+            transition: color .25s ease, background .25s ease;
+        }
+
+        nav a:hover { color: var(--dark-pink); }
+        nav a.active { color: var(--dark-pink); background: var(--soft-pink); }
+
+        /* ---------- GENERAL ---------- */
+
+        section {
+            padding: 90px 7%;
+            text-align: center;
+            content-visibility: auto;
+            contain-intrinsic-size: auto 700px;
+        }
+
+        section.hero { content-visibility: visible; }
+
+        .section-heading {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(32px, 5vw, 46px);
+            color: var(--dark-pink);
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .pill-button {
+            display: inline-block;
+            border: 0;
+            border-radius: 50px;
+            padding: 14px 26px;
+            background: var(--dark-pink);
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 8px 22px #e8438338;
+            transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+        }
+
+        .pill-button:hover { transform: translateY(-3px); box-shadow: 0 12px 28px #e8438350; }
+        .pill-button:active { transform: translateY(0) scale(.97); }
+
+        .js .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .8s var(--ease), transform .8s var(--ease);
+            transition-delay: var(--d, 0ms);
+        }
+
+        .js .reveal.in { opacity: 1; transform: none; }
+
+        /* ---------- HERO ---------- */
+
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255,255,255,.85) 0, transparent 25%),
+                radial-gradient(circle at 85% 75%, rgba(255,199,220,.7) 0, transparent 30%),
+                linear-gradient(135deg, rgba(255,240,245,.45), rgba(255,225,237,.45));
+        }
+
+        .hero-content { max-width: 750px; position: relative; z-index: 2; }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 9px 20px;
+            border-radius: 50px;
+            background: white;
+            color: var(--dark-pink);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            box-shadow: 0 5px 20px #e8438312;
+        }
+
+        .hero h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(48px, 9vw, 88px);
+            line-height: 1.08;
+            color: var(--dark-pink);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span { color: var(--pink); display: inline-block; }
+
+        .hero p {
+            max-width: 560px;
+            margin: auto;
+            color: #906477;
+            line-height: 1.9;
+            font-size: 15px;
+        }
+
+        .hero .pill-button { margin-top: 30px; }
+
+        .floating {
+            position: absolute;
+            z-index: 1;
+            border: 0;
+            background: none;
+            font-size: 35px;
+            opacity: .75;
+            cursor: pointer;
+            animation: float 5s ease-in-out infinite;
+            transition: opacity .3s ease;
+        }
+
+        .floating:hover { opacity: 1; }
+        .floating.pop { animation: pop .5s ease forwards; }
+
+        .f1 { top: 15%; left: 10%; }
+        .f2 { top: 22%; right: 12%; animation-delay: 1s; }
+        .f3 { bottom: 15%; left: 15%; animation-delay: 2s; }
+        .f4 { bottom: 20%; right: 10%; animation-delay: 1.5s; }
+        .f5 { top: 55%; left: 5%; animation-delay: .6s; font-size: 26px; }
+        .f6 { top: 10%; left: 48%; animation-delay: 2.4s; font-size: 26px; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-22px) rotate(8deg); }
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.6); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            translate: -50% 0;
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: 1px;
+            animation: bob 2s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        /* ---------- MEMORIES (tabs + slideshow) ---------- */
+
+        .memories { background: rgba(255,249,252,.68); overflow: hidden; }
+
+        .tabs {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 24px;
+            padding: 6px;
+            border-radius: 50px;
+            background: white;
+            box-shadow: 0 8px 24px #b85c7b1a;
+        }
+
+        .tab {
+            border: 0;
+            border-radius: 50px;
+            padding: 10px 18px;
+            background: none;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .3s ease, color .3s ease, box-shadow .3s ease;
+        }
+
+        .tab:hover { color: var(--dark-pink); }
+
+        .tab[aria-selected="true"] {
+            background: var(--dark-pink);
+            color: white;
+            box-shadow: 0 6px 16px #e8438345;
+        }
+
+        .tagline {
+            margin-top: 14px;
+            min-height: 20px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .show { margin-top: 26px; }
+
+        .stage {
+            --w: 280px;
+            --slide-ms: 3000ms;
+            position: relative;
+            width: min(100%, 340px);
+            height: 410px;
+            margin: 0 auto;
+        }
+
+        .slides { position: absolute; inset: 0; perspective: 1100px; }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: var(--w);
+            padding: 11px 11px 44px;
+            background: #fff;
+            border-radius: 3px;
+            box-shadow: 0 12px 35px rgba(90,40,60,.18);
+            opacity: 0;
+            visibility: hidden;
+            cursor: pointer;
+            transform: translate(-50%, 26px) scale(.86);
+            transition:
+                transform .95s cubic-bezier(.22, 1, .36, 1),
+                opacity .7s ease,
+                visibility 0s linear .95s;
+        }
+
+        .slide[data-pos="0"],
+        .slide[data-pos="1"],
+        .slide[data-pos="2"],
+        .slide[data-pos="prev"] {
+            visibility: visible;
+            transition-delay: 0s;
+            will-change: transform, opacity;
+        }
+
+        .slide[data-pos="0"]    { z-index: 5; opacity: 1;   transform: translate(-50%, 0) rotate(var(--rot, 0deg)); }
+        .slide[data-pos="1"]    { z-index: 4; opacity: .95; transform: translate(-46%, 8px) rotate(5deg) scale(.96); }
+        .slide[data-pos="2"]    { z-index: 3; opacity: .8;  transform: translate(-54%, 14px) rotate(-6deg) scale(.92); }
+        .slide[data-pos="prev"] { z-index: 6; opacity: 0;   transform: translate(var(--fly, -165%), -14px) rotate(var(--fly-rot, -18deg)) rotateY(var(--fly-ry, -30deg)) scale(1.04); }
+        .slide[data-pos="hide"] { pointer-events: none; }
+
+        /* the front card gently floats while the slideshow plays */
+        .stage.playing .slide[data-pos="0"] { animation: floaty 4s ease-in-out infinite; }
+
+        @keyframes floaty {
+            0%, 100% { translate: 0 0; }
+            50% { translate: 0 -8px; }
+        }
+
+        /* the whole stack glides in when you switch albums */
+        .slides.enter { animation: stackIn .8s var(--ease) both; }
+
+        @keyframes stackIn {
+            from { opacity: 0; transform: translateY(26px) scale(.96); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .photo {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+            background: #ffe8f0;
+        }
+
+        .photo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1);
+            transition: opacity .6s ease, transform 1.2s var(--ease);
+        }
+
+        .photo img.loaded { opacity: 1; }
+
+        /* slow zoom while the slideshow plays (a transition, so it never snaps back) */
+        .stage.playing .slide[data-pos="0"] img {
+            transform: scale(1.09);
+            transition: opacity .6s ease, transform var(--slide-ms) linear;
+        }
+
+        /* soft light sweep across each photo as it arrives */
+        .photo::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%);
+            transform: translateX(-120%);
+            pointer-events: none;
+        }
+
+        .slide[data-pos="0"] .photo::after { animation: shine 1.4s .45s ease-out 1; }
+
+        @keyframes shine {
+            from { transform: translateX(-120%); }
+            to { transform: translateX(120%); }
+        }
+
+        /* little hearts drifting up while it plays */
+        .sparkles { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+
+        .sparkles i {
+            position: absolute;
+            bottom: 30px;
+            left: var(--x, 50%);
+            font-style: normal;
+            font-size: 18px;
+            opacity: 0;
+        }
+
+        .stage.playing .sparkles i { animation: rise 4.8s ease-in infinite; animation-delay: var(--d, 0s); }
+
+        @keyframes rise {
+            0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+            15% { opacity: .95; }
+            100% { opacity: 0; transform: translate(var(--sx, 0px), -300px) scale(1.15) rotate(24deg); }
+        }
+
+        .expand {
+            position: absolute;
+            top: 8px; right: 8px;
+            width: 34px; height: 34px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,.9);
+            color: var(--dark-pink);
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,.18);
+            transition: transform .2s ease;
+        }
+
+        .expand:hover { transform: scale(1.1); }
+
+        .idle-badge {
+            position: absolute;
+            z-index: 10;
+            left: 50%;
+            top: 150px;
+            translate: -50% 0;
+            padding: 10px 18px;
+            border-radius: 50px;
+            background: rgba(232,67,131,.92);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            pointer-events: none;
+            box-shadow: 0 8px 20px #e8438355;
+            animation: nudge 1.8s ease-in-out infinite;
+            transition: opacity .3s ease;
+        }
+
+        .stage.playing .idle-badge,
+        .stage.empty .idle-badge { opacity: 0; animation: none; }
+
+        @keyframes nudge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .show-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .show.empty .show-controls { display: none; }
+
+        .ctl {
+            width: 42px; height: 42px;
+            border: 0;
+            border-radius: 50%;
+            background: white;
+            color: var(--dark-pink);
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 6px 16px #b85c7b22;
+            transition: transform .2s ease, background .2s ease, color .2s ease;
+        }
+
+        .ctl:hover { transform: scale(1.1); }
+        .ctl-main { width: 52px; height: 52px; background: var(--dark-pink); color: white; font-size: 18px; }
+
+        .no-photos { padding: 120px 20px 0; color: #a47b8d; font-size: 14px; line-height: 1.7; }
+
+        /* ---------- REASONS ---------- */
+
+        .reasons { background: linear-gradient(135deg, rgba(255,240,245,.72), rgba(255,233,241,.72)); }
+
+        .reason-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            max-width: 900px;
+            margin: 40px auto 0;
+        }
+
+        .reason-card {
+            position: relative;
+            height: 200px;
+            border: 0;
+            background: none;
+            perspective: 900px;
+            cursor: pointer;
+        }
+
+        .reason-inner {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            transition: transform .7s var(--ease);
+        }
+
+        .reason-card.flipped .reason-inner { transform: rotateY(180deg); }
+
+        .reason-face {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 20px;
+            border-radius: 22px;
+            background: white;
+            box-shadow: 0 10px 28px #b85c7b1a;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+
+        .reason-face .emoji { font-size: 44px; }
+        .reason-face .title { font-family: 'Fredoka', sans-serif; font-size: 20px; color: var(--dark-pink); }
+        .reason-face .tap { font-size: 11px; color: #b58497; }
+
+        .reason-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #ff8db8, #e84383);
+            color: white;
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+
+        /* ---------- LETTER ---------- */
+
+        .letter-section { background: rgba(255,249,252,.68); }
+
+        .envelope { position: relative; width: min(100%, 520px); margin: 40px auto 0; }
+
+        .envelope-btn {
+            display: block;
+            margin: 0 auto;
+            border: 0;
+            background: none;
+            font-size: 90px;
+            cursor: pointer;
+            animation: bob 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 12px #e8438328);
+        }
+
+        .envelope-hint { margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+        .letter {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows .9s var(--ease);
+        }
+
+        .letter > div { overflow: hidden; }
+        .letter.open { grid-template-rows: 1fr; }
+
+        .letter-paper {
+            margin-top: 22px;
+            padding: 34px 28px;
+            border-radius: 6px;
+            background:
+                repeating-linear-gradient(transparent 0 31px, #f7d6e3 31px 32px),
+                #fffdf7;
+            box-shadow: 0 18px 40px #a44c7022;
+            text-align: left;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 17px;
+            line-height: 32px;
+            color: #6a4257;
+            white-space: pre-line;
+            min-height: 120px;
+        }
+
+        .caret::after {
+            content: "";
+            display: inline-block;
+            width: 2px; height: 1em;
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            background: var(--dark-pink);
+            animation: blink 1s steps(1) infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* ---------- CAKE ---------- */
+
+        .cake-section { background: linear-gradient(135deg, rgba(255,229,239,.78), rgba(255,241,246,.78)); }
+
+        .cake-wrap { position: relative; margin: 30px auto 10px; width: min(78vw, 300px); }
+        .cake-wrap svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+        .cake-wrap svg { will-change: transform; animation: cakeFloat 3s ease-in-out infinite; }
+
+        @keyframes cakeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .candle { cursor: pointer; }
+
+        /* soft glow behind each flame */
+        .halo {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: halo 2.2s ease-in-out infinite;
+            transition: opacity .3s ease;
+        }
+
+        @keyframes halo {
+            0%, 100% { opacity: .75; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* gentle flicker while the candles are lit */
+        .flame {
+            transform-box: fill-box;
+            transform-origin: 50% 100%;
+            animation: flicker .55s ease-in-out infinite alternate;
+            transition: transform .35s ease, opacity .35s ease;
+        }
+
+        .candle:nth-child(2n) .flame { animation-duration: .7s; animation-delay: -.2s; }
+
+        @keyframes flicker {
+            from { transform: scale(1, 1) rotate(-3deg); }
+            to { transform: scale(.93, 1.08) rotate(3deg); }
+        }
+
+        /* when the wind arrives the flames lean over and flutter hard */
+        .cake-wrap.blowing .flame,
+        .candle.gust .flame { animation: gust .16s ease-in-out infinite alternate; }
+
+        @keyframes gust {
+            from { transform: scale(.9, 1.05) skewX(-6deg) rotate(10deg); }
+            to { transform: scale(.7, .9) skewX(-16deg) rotate(26deg); }
+        }
+
+        .candle.out .flame { transform: scale(0); opacity: 0; animation: none; }
+        .candle.out .halo { opacity: 0; animation: none; }
+
+        /* a glowing wick, then wisps of smoke */
+        .ember { opacity: 0; transform-box: fill-box; transform-origin: center; }
+        .candle.out .ember { animation: ember 1.8s ease-out forwards; }
+
+        @keyframes ember {
+            0% { opacity: 1; transform: scale(1.3); }
+            40% { opacity: .9; }
+            100% { opacity: 0; transform: scale(.4); }
+        }
+
+        .puff { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+
+        .candle.out .puff {
+            animation: puffUp 2.3s ease-out forwards;
+            animation-delay: calc(var(--k) * .22s);
+        }
+
+        @keyframes puffUp {
+            0% { opacity: 0; transform: translate(0, 0) scale(.5); }
+            18% { opacity: .65; }
+            100% { opacity: 0; transform: translate(var(--dx), -54px) scale(2.5); }
+        }
+
+        /* wind lines sweeping across the candles */
+        .wind-line {
+            fill: none;
+            stroke: #f6a5c9;
+            stroke-width: 2.6;
+            stroke-linecap: round;
+            stroke-dasharray: 70 420;
+            stroke-dashoffset: 70;
+            opacity: 0;
+        }
+
+        .cake-wrap.blowing .wind-line { animation: wind 1s ease-out forwards; animation-delay: var(--wd, 0s); }
+
+        @keyframes wind {
+            0% { opacity: 0; stroke-dashoffset: 70; }
+            15% { opacity: .9; }
+            100% { opacity: 0; stroke-dashoffset: -400; }
+        }
+
+        /* celebration glow behind the cake */
+        .cake-glow {
+            position: absolute;
+            left: 50%; top: 30%;
+            width: 140%;
+            aspect-ratio: 1;
+            translate: -50% -50%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,214,120,.55), rgba(255,160,200,.25) 45%, transparent 70%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .cake-wrap.party .cake-glow { animation: glowPulse 2.6s ease-out; }
+
+        @keyframes glowPulse {
+            0% { opacity: 0; transform: scale(.5); }
+            25% { opacity: 1; }
+            100% { opacity: 0; transform: scale(1.4); }
+        }
+
+        .cake-message { transition: transform .4s var(--ease); }
+        .cake-wrap.party ~ .cake-message { animation: msgPop .7s var(--ease); }
+
+        @keyframes msgPop {
+            0% { transform: scale(.85); }
+            60% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .cake-message {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 22px;
+            color: var(--dark-pink);
+            margin: 15px 0 5px;
+            min-height: 34px;
+        }
+
+        .cake-sub { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+
+        /* ---------- VIDEO (funny edition) ---------- */
+
+        .video-section {
+            position: relative;
+            overflow: hidden;
+            background-color: #fff3c4;
+            background-image:
+                radial-gradient(#ffcf4a66 2.5px, transparent 2.5px),
+                linear-gradient(180deg, #fff6d3, #ffe3ef);
+            background-size: 28px 28px, 100% 100%;
+        }
+
+        .video-section .section-heading {
+            display: inline-block;
+            color: var(--dark-pink);
+            text-shadow: 3px 3px 0 #ffe27a;
+            transform: rotate(-1.5deg);
+        }
+
+        .video-section .section-subtitle { color: #7a4a5f; font-weight: 500; }
+
+        .ticker {
+            margin: 28px -7% 0;
+            padding: 10px 0;
+            overflow: hidden;
+            background: var(--dark-pink);
+            color: #fff;
+            transform: rotate(-1.2deg);
+            box-shadow: 0 6px 0 #ffd54a;
+        }
+
+        .ticker-track { display: flex; width: max-content; animation: ticker 24s linear infinite; }
+
+        .ticker-track span {
+            flex-shrink: 0;
+            padding-right: 40px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+
+        @keyframes ticker { to { transform: translateX(-50%); } }
+
+        .tv-wrap { position: relative; width: min(100%, 720px); margin: 48px auto 0; }
+
+        .sticker {
+            position: absolute;
+            z-index: 6;
+            padding: 8px 14px;
+            border: 3px solid #fff;
+            border-radius: 14px;
+            background: #ffd54a;
+            color: #6b2f4a;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 3px 3px 0 rgba(232,67,131,.45);
+            pointer-events: none;
+            animation: wobble 3s ease-in-out infinite;
+        }
+
+        .sticker.s1 { top: -22px; left: -8px; --r: -8deg; }
+        .sticker.s2 { top: -18px; right: -6px; --r: 7deg; background: #ff9ec4; animation-delay: .8s; }
+        .sticker.s3 { bottom: -18px; left: 8%; --r: 5deg; background: #b9f0d2; animation-delay: 1.4s; }
+        .sticker.s4 { bottom: -20px; right: 6%; --r: -6deg; background: #d9c8ff; animation-delay: 2s; }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(var(--r, 0deg)); }
+            50% { transform: rotate(calc(var(--r, 0deg) * -.6)) translateY(-3px); }
+        }
+
+        .tv {
+            --ar: 1.7778;
+            position: relative;
+            width: min(100%, 720px, calc(78vh * var(--ar)));
+            margin: 0 auto;
+            aspect-ratio: var(--ar);
+            border: 6px solid #fff;
+            border-radius: 30px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff9ec4, #ffd86b);
+            box-shadow: 9px 9px 0 var(--dark-pink), 0 24px 50px #a44c7030;
+            transform: rotate(-1deg);
+            transition: transform .4s var(--ease);
+        }
+
+        .tv:hover, .tv.started { transform: rotate(0deg); }
+
+        .tv video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .tv-cover {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            padding: 20px;
+            background-size: cover;
+            background-position: center;
+            transition: opacity .5s ease, visibility .5s ease;
+        }
+
+        .tv-cover::before {
+            content: "🤪  😂  🤡  🙃  😜";
+            position: absolute;
+            top: 14px;
+            left: 0; right: 0;
+            font-size: 24px;
+            letter-spacing: 6px;
+            opacity: .9;
+            animation: bob 2.4s ease-in-out infinite;
+        }
+
+        .tv.started .tv-cover { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        .big-play {
+            position: relative;
+            width: 104px; height: 104px;
+            border: 5px solid #fff;
+            border-radius: 50%;
+            background: var(--dark-pink);
+            color: #fff;
+            font-size: 40px;
+            padding-left: 8px;
+            cursor: pointer;
+            box-shadow: 5px 5px 0 #ffd54a;
+            animation: wiggle 2.4s ease-in-out infinite;
+            transition: transform .25s var(--ease);
+        }
+
+        .big-play::after {
+            content: "";
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            animation: ring 1.8s ease-out infinite;
+        }
+
+        .big-play:hover { transform: scale(1.1); animation-play-state: paused; }
+        .big-play:active { transform: scale(.95); }
+
+        @keyframes wiggle {
+            0%, 86%, 100% { transform: rotate(0); }
+            90% { transform: rotate(-9deg) scale(1.05); }
+            94% { transform: rotate(9deg) scale(1.05); }
+            98% { transform: rotate(-4deg); }
+        }
+
+        @keyframes ring {
+            from { transform: scale(1); opacity: .9; }
+            to { transform: scale(1.55); opacity: 0; }
+        }
+
+        .cover-label {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(15px, 3.6vw, 20px);
+            font-weight: 600;
+            color: #5a2440;
+            text-shadow: 1px 1px 0 rgba(255,255,255,.7);
+        }
+
+        .tv-bar {
+            position: absolute;
+            left: 12px; right: 12px; bottom: 12px;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 50px;
+            background: rgba(255,255,255,.92);
+            box-shadow: 0 4px 14px rgba(0,0,0,.15);
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+            transition: opacity .3s ease, transform .3s ease;
+        }
+
+        .tv.started .tv-bar { opacity: 1; transform: none; pointer-events: auto; }
+
+        .tv-btn {
+            flex-shrink: 0;
+            width: 30px; height: 30px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--dark-pink);
+            color: #fff;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .tv-seek {
+            flex: 1;
+            height: 8px;
+            border-radius: 8px;
+            background: #f6d4e1;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .tv-seek span {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, var(--pink), var(--dark-pink));
+            transform-origin: left;
+            transform: scaleX(0);
+        }
+
+        .video-note { margin-top: 42px; color: #7a4a5f; font-size: 13px; font-weight: 500; }
+
+        /* ---------- GAMES ---------- */
+
+        .games-section { background: linear-gradient(135deg, rgba(255,225,237,.78), rgba(255,240,245,.78)); }
+
+        .games-card {
+            width: min(100%, 550px);
+            margin: 35px auto 0;
+            padding: 35px 25px;
+            background: rgba(255,255,255,.85);
+            border-radius: 25px;
+            box-shadow: 0 12px 35px #b85c7b14;
+        }
+
+        .games-emoji { font-size: 55px; margin-bottom: 15px; }
+
+        .games-card h3 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--dark-pink);
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .games-card p { color: #7f5a6c; font-size: 13px; line-height: 1.8; }
+        .games-card .pill-button { margin-top: 22px; }
+
+        /* ---------- FOOTER ---------- */
+
+        footer {
+            padding: 35px 15px;
+            background: #593344;
+            color: #ffe5ef;
+            text-align: center;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        footer span { color: #ff91b9; }
+
+        /* ---------- LIGHTBOX ---------- */
+
+        dialog.lightbox {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            padding: 25px;
+            border: 0;
+            overflow: hidden;
+            background: rgba(25,12,20,.94);
+            opacity: 0;
+            transition: opacity .3s ease;
+            will-change: opacity;
+        }
+
+        dialog.lightbox[open] { display: flex; justify-content: center; align-items: center; }
+        dialog.lightbox.show { opacity: 1; }
+        dialog.lightbox::backdrop { background: transparent; }
+
+        .lightbox-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            touch-action: pan-y;
+        }
+
+        .lb-stage {
+            position: relative;
+            width: min(88vw, 480px);
+            height: min(64vh, 620px);
+            perspective: 1400px;
+        }
+
+        .lb-card {
+            position: absolute;
+            inset: 0;
+            padding: 12px 12px 36px;
+            background: #fff;
+            border-radius: 4px;
+            box-shadow: 0 26px 60px rgba(0,0,0,.5);
+            opacity: 0;
+            transform-origin: 50% 65%;
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .lb-photo { position: relative; width: 100%; height: 100%; overflow: hidden; background: #ffe8f0; }
+        .lb-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+        /* a blurred copy fills the frame, the real photo sits on top uncropped */
+        .lb-photo .bg { object-fit: cover; transform: scale(1.3); filter: blur(24px) saturate(1.25); opacity: .9; }
+        .lb-photo .fg { object-fit: contain; will-change: transform; }
+
+        .lb-photo .shine {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            background: linear-gradient(110deg, transparent 38%, rgba(255,255,255,.5) 50%, transparent 62%);
+        }
+
+        .lb-controls { display: flex; align-items: center; gap: 16px; }
+
+        .lb-btn {
+            display: grid;
+            place-items: center;
+            width: 44px; height: 44px;
+            border: 0;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--dark-pink);
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0,0,0,.3);
+            transition: transform .2s ease;
+        }
+
+        .lb-btn:hover { transform: scale(1.1); }
+        .lb-play { width: 52px; height: 52px; font-size: 14px; background: var(--dark-pink); color: #fff; }
+        .close-lightbox { position: fixed; top: max(16px, env(safe-area-inset-top)); right: 16px; z-index: 2; }
+
+        /* ---------- MUSIC ---------- */
+
+        .music-control {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 200;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 15px;
+            border: 0;
+            border-radius: 50px;
+            background: white;
+            color: var(--dark-pink);
+            box-shadow: 0 5px 20px #6e304020;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .music-control.visible { display: flex; }
+        .music-icon { display: inline-block; }
+        .music-control.playing .music-icon { animation: musicPulse 1s ease-in-out infinite; }
+
+        @keyframes musicPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+        }
+
+        /* ---------- CONFETTI CANVAS ---------- */
+
+        #confetti {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4000;
+            pointer-events: none;
+        }
+
+        /* ---------- BACKGROUND DECOR ---------- */
+
+        .decor {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background: linear-gradient(160deg, #fff4f9 0%, #ffe5f0 48%, #fff0f7 100%);
+        }
+
+        .decor canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+        .blob { position: absolute; border-radius: 50%; will-change: transform; }
+
+        .b1 {
+            width: 62vmax; height: 62vmax; left: -22vmax; top: -20vmax;
+            background: radial-gradient(circle, rgba(255,190,214,.75) 0, transparent 66%);
+            animation: drift1 28s ease-in-out infinite alternate;
+        }
+
+        .b2 {
+            width: 56vmax; height: 56vmax; right: -24vmax; top: 28vh;
+            background: radial-gradient(circle, rgba(255,214,232,.8) 0, transparent 66%);
+            animation: drift2 34s ease-in-out infinite alternate;
+        }
+
+        .b3 {
+            width: 60vmax; height: 60vmax; left: 12vw; bottom: -30vmax;
+            background: radial-gradient(circle, rgba(238,205,255,.6) 0, transparent 66%);
+            animation: drift3 40s ease-in-out infinite alternate;
+        }
+
+        @keyframes drift1 { to { transform: translate3d(9vmax, 7vmax, 0) scale(1.08); } }
+        @keyframes drift2 { to { transform: translate3d(-8vmax, -9vmax, 0) scale(1.12); } }
+        @keyframes drift3 { to { transform: translate3d(10vmax, -6vmax, 0) scale(1.06); } }
+
+        /* ---------- CELEBRATION LAYER ---------- */
+
+        .fx-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 3900;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -90px;
+            left: var(--x);
+            font-size: var(--s);
+            will-change: transform;
+            animation: balloonUp var(--t) cubic-bezier(.3, .1, .4, 1) forwards;
+        }
+
+        @keyframes balloonUp {
+            0% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+            25% { transform: translate3d(var(--sway), -30vh, 0) rotate(5deg); }
+            50% { transform: translate3d(calc(var(--sway) * -1), -65vh, 0) rotate(-5deg); }
+            100% { transform: translate3d(var(--sway), -130vh, 0) rotate(4deg); }
+        }
+
+        /* ---------- MOBILE ---------- */
+
+        @media (max-width: 650px) {
+            nav { justify-content: flex-start; overflow-x: auto; gap: 4px; padding: 10px 14px; scrollbar-width: none; }
+            nav::-webkit-scrollbar { display: none; }
+            nav a { flex-shrink: 0; font-size: 12px; }
+
+            section { padding: 70px 6%; }
+            .hero { min-height: 80vh; }
+            .hero p { font-size: 13px; }
+            .floating { font-size: 25px; }
+
+            .tab { padding: 9px 14px; font-size: 12px; }
+
+            .stage { --w: min(74vw, 260px); height: 380px; }
+            .photo { height: 285px; }
+
+            .big-play { width: 84px; height: 84px; font-size: 32px; }
+            .tv { border-width: 4px; border-radius: 22px; box-shadow: 6px 6px 0 var(--dark-pink), 0 18px 40px #a44c7030; }
+            .sticker { font-size: 11px; padding: 6px 10px; }
+
+            .lb-stage { height: min(62vh, 560px); }
+            .letter-paper { font-size: 15px; padding: 28px 20px; }
+            .music-control { right: 12px; bottom: 12px; }
+            .b1, .b2, .b3 { animation-duration: 60s; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+            .js .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+
+<body class="locked">
+
+    <!-- decorative background (behind everything) -->
+    <div class="decor" aria-hidden="true">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+        <canvas id="decorCanvas"></canvas>
+    </div>
+
+    <div class="progress" id="progress"></div>
+
+    <!-- INTRO -->
+    <div class="intro-screen" id="introScreen">
+        <div class="stars" id="stars" aria-hidden="true"></div>
+        <div class="intro-content">
+            <div class="moon" id="introIcon">🌙</div>
+            <h1 id="introTitle">It's a little dark in here... Let's Turn on the Lights</h1>
+            <p id="introText">Someone special deserves a little surprise. Ready?</p>
+            <button class="light-button" id="lightButton" aria-label="Turn on the lights">⏻</button>
+        </div>
+    </div>
+
+    <!-- MUSIC (the source is set from CONFIG.tracks) -->
+    <audio id="backgroundMusic" loop preload="none"></audio>
+
+    <button class="music-control" id="musicControl" type="button" aria-pressed="false">
+        <span class="music-icon">🎵</span>
+        <span id="musicLabel">Music</span>
+    </button>
+
+    <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <!-- NAV -->
+    <nav aria-label="Sections">
+        <a href="#home">Home</a>
+        <a href="#memories">Memories</a>
+        <a href="#reasons">Why you</a>
+        <a href="#letter">Letter</a>
+        <a href="#cake">Cake</a>
+        <a href="#video">Video</a>
+        <a href="games.html">Games 🎮</a>
+    </nav>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <button class="floating f1" data-pop aria-label="Pop the balloon">🎈</button>
+            <button class="floating f2" data-pop aria-label="Pop the sparkle">✨</button>
+            <button class="floating f3" data-pop aria-label="Pop the teddy">🧸</button>
+            <button class="floating f4" data-pop aria-label="Pop the heart">💗</button>
+            <button class="floating f5" data-pop aria-label="Pop the flower">🌸</button>
+            <button class="floating f6" data-pop aria-label="Pop the ribbon">🎀</button>
+
+            <div class="hero-content">
+                <div class="hero-tag reveal">A LITTLE WORLD MADE FOR YOU</div>
+
+                <h1 class="reveal" style="--d:120ms">Happy Birthday,<br><span id="heroName">Jaya!</span> 🎂</h1>
+
+                <p class="reveal" style="--d:240ms">
+                    Today is all about celebrating you, the laughs, the memories,
+                    the madness and all the little moments that make life special.
+                    Here's a tiny corner of the internet made just for you!
+                </p>
+
+                <a href="#memories" class="pill-button reveal" style="--d:360ms">Let's take a look 💗</a>
+            </div>
+
+            <div class="scroll-cue" aria-hidden="true">scroll ↓</div>
+        </section>
+
+        <!-- MEMORIES -->
+        <section class="memories" id="memories">
+            <div class="reveal">
+                <h2 class="section-heading">Your Little Memories 📸</h2>
+                <p class="section-subtitle">
+                    Pick a collection and let the slideshow roll.
+                    Every album has its own soundtrack. 🎶
+                </p>
+
+                <div class="tabs" id="tabs" role="tablist" aria-label="Photo collections"></div>
+                <p class="tagline" id="tagline"></p>
+            </div>
+
+            <div class="show reveal" id="show">
+                <div class="stage" id="stage">
+                    <div class="slides" id="slides"></div>
+                    <div class="sparkles" aria-hidden="true">
+                        <i style="--x:4%;  --d:0s;   --sx:-14px">💗</i>
+                        <i style="--x:92%; --d:.7s;  --sx:12px">✨</i>
+                        <i style="--x:14%; --d:1.5s; --sx:10px">🌸</i>
+                        <i style="--x:82%; --d:2.2s; --sx:-12px">💕</i>
+                        <i style="--x:50%; --d:3s;   --sx:18px">⭐</i>
+                        <i style="--x:30%; --d:3.7s; --sx:-16px">🎀</i>
+                    </div>
+                    <div class="idle-badge" id="idleBadge">▶ Hover to play</div>
+                </div>
+
+                <div class="show-controls">
+                    <button class="ctl" id="prevBtn" type="button" aria-label="Previous photo">&#8249;</button>
+                    <button class="ctl ctl-main" id="playBtn" type="button" aria-label="Play slideshow">▶</button>
+                    <button class="ctl" id="nextBtn" type="button" aria-label="Next photo">&#8250;</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- REASONS -->
+        <section class="reasons" id="reasons">
+            <div class="reveal">
+                <h2 class="section-heading">Why You're Awesome ✨</h2>
+                <p class="section-subtitle">Tap a card to see what's on the other side.</p>
+            </div>
+            <div class="reason-grid" id="reasonGrid"></div>
+        </section>
+
+        <!-- LETTER -->
+        <section class="letter-section" id="letter">
+            <div class="reveal">
+                <h2 class="section-heading">A Little Letter 💌</h2>
+                <p class="section-subtitle">Written just for you.</p>
+            </div>
+
+            <div class="envelope reveal">
+                <button class="envelope-btn" id="envelopeBtn" type="button" aria-expanded="false" aria-controls="letterBox">💌</button>
+                <p class="envelope-hint" id="envelopeHint">Tap the envelope</p>
+
+                <div class="letter" id="letterBox">
+                    <div>
+                        <div class="letter-paper" id="letterPaper" aria-live="polite"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAKE -->
+        <section class="cake-section" id="cake">
+            <div class="reveal">
+                <h2 class="section-heading">Make a Wish! 🎂</h2>
+                <p class="section-subtitle">One more year, a thousand more reasons to smile.</p>
+            </div>
+
+            <div class="cake-wrap reveal" id="cakeWrap">
+                <div class="cake-glow"></div>
+                <svg viewBox="0 0 300 260" role="img" aria-label="Birthday cake with candles">
+                    <defs>
+                        <radialGradient id="smokeGrad">
+                            <stop offset="0" stop-color="#d9d0d6" stop-opacity=".9"/>
+                            <stop offset="1" stop-color="#d9d0d6" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="flameGlow">
+                            <stop offset="0" stop-color="#ffd27a" stop-opacity=".8"/>
+                            <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="150" cy="238" rx="135" ry="14" fill="#e9bfd0"/>
+                    <g class="cake-body">
+                        <rect x="40" y="150" width="220" height="80" rx="16" fill="#ff9fc2"/>
+                        <rect x="62" y="108" width="176" height="52" rx="14" fill="#ffc2d8"/>
+                        <path d="M40 166 q15 18 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 v-8 h-180z" fill="#fff" opacity=".95"/>
+                        <path d="M62 122 q14 16 29 0 t29 0 t29 0 t29 0 t29 0 v-8 h-145z" fill="#fff" opacity=".95"/>
+                        <circle cx="75" cy="200" r="5" fill="#fff"/>
+                        <circle cx="120" cy="208" r="5" fill="#ffe27a"/>
+                        <circle cx="170" cy="200" r="5" fill="#fff"/>
+                        <circle cx="220" cy="208" r="5" fill="#ffe27a"/>
+                        <g id="candles"></g>
+                        <g class="wind" aria-hidden="true">
+                            <path class="wind-line" style="--wd:0s"   d="M-40 42 q25 -9 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/>
+                            <path class="wind-line" style="--wd:.08s" d="M-40 56 q25 -9 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/>
+                            <path class="wind-line" style="--wd:.16s" d="M-40 70 q25 -9 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="cake-message" id="cakeMessage" aria-live="polite">Your birthday wish is waiting...</div>
+            <p class="cake-sub" id="cakeSub">Close your eyes, make a wish, then blow out the candles (you can tap them too!)</p>
+
+            <button class="pill-button" id="wishButton" type="button">Blow the candles! 🕯️</button>
+        </section>
+
+        <!-- VIDEO (funny edition) -->
+        <section class="video-section" id="video">
+            <div class="reveal">
+                <h2 class="section-heading">The Nega Show 🎬😂</h2>
+                <p class="section-subtitle">Rated M for Madness. Viewer discretion is advised. Dignity not included.</p>
+            </div>
+
+            <div class="ticker reveal" aria-hidden="true">
+                <div class="ticker-track">
+                    <span>🎥 NOW SHOWING: NEGA BEING NEGA &nbsp;•&nbsp; NO DIGNITY WAS HARMED &nbsp;•&nbsp; 🍿 GRAB SNACKS FIRST &nbsp;•&nbsp; 😂 WARNING: SNORT-LAUGHING LIKELY &nbsp;•&nbsp;</span>
+                    <span>🎥 NOW SHOWING: NEGA BEING NEGA &nbsp;•&nbsp; NO DIGNITY WAS HARMED &nbsp;•&nbsp; 🍿 GRAB SNACKS FIRST &nbsp;•&nbsp; 😂 WARNING: SNORT-LAUGHING LIKELY &nbsp;•&nbsp;</span>
+                </div>
+            </div>
+
+            <div class="tv-wrap reveal">
+                <span class="sticker s1">😂 LOL ALERT</span>
+                <span class="sticker s2">🤪 100% CHAOS</span>
+                <span class="sticker s3">🍿 BRING SNACKS</span>
+                <span class="sticker s4">🎉 PURE GOLD</span>
+
+                <div class="tv" id="tv">
+                    <video id="surpriseVideo" playsinline preload="none">
+                        <source src="videos/nega-birthday.mp4" type="video/mp4">
+                    </video>
+
+                    <div class="tv-cover" id="tvCover">
+                        <button class="big-play" id="bigPlay" type="button" aria-label="Play the surprise video">▶</button>
+                        <div class="cover-label" id="coverLabel">Press play. Dignity not included.</div>
+                    </div>
+
+                    <div class="tv-bar">
+                        <button class="tv-btn" id="tvToggle" type="button" aria-label="Pause">❚❚</button>
+                        <div class="tv-seek" id="tvSeek" aria-hidden="true"><span id="tvFill"></span></div>
+                        <button class="tv-btn" id="tvFull" type="button" aria-label="Fullscreen">⛶</button>
+                    </div>
+                </div>
+            </div>
+
+            <p class="video-note">Warning: may cause hiccups, happy tears and a sudden urge to text Nega. 😂</p>
+        </section>
+
+        <!-- GAMES -->
+        <section class="games-section" id="games">
+            <div class="reveal">
+                <h2 class="section-heading">Take a Little Break 🌸</h2>
+                <p class="section-subtitle">A tiny corner to relax, breathe and have some fun.</p>
+            </div>
+
+            <div class="games-card reveal">
+                <div class="games-emoji">🫧🌷✨</div>
+                <h3>Your Little Happy Place</h3>
+                <p>
+                    Whenever life gets a little too much, come here.
+                    Six calm, full-screen mini-games with no scores and no timers,
+                    just a moment of peace.
+                </p>
+                <a href="games.html" class="pill-button">Explore the games 🎮</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Made with <span>♥</span> and a whole lot of memories.
+        <br>
+        Happy Birthday, Nega! 🎀
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+        <button class="lb-btn close-lightbox" id="closeLightbox" aria-label="Close">&times;</button>
+
+        <div class="lightbox-content" id="lightboxContent">
+            <div class="lb-stage" id="lbStage">
+                <div class="lb-card"><div class="lb-photo"><img class="bg" alt=""><img class="fg" alt="Memory"><i class="shine"></i></div></div>
+                <div class="lb-card"><div class="lb-photo"><img class="bg" alt=""><img class="fg" alt="Memory"><i class="shine"></i></div></div>
+            </div>
+
+            <div class="lb-controls">
+                <button class="lb-btn" id="lbPrev" aria-label="Previous photo">&#8249;</button>
+                <button class="lb-btn lb-play" id="lbPlay" aria-label="Pause slideshow">❚❚</button>
+                <button class="lb-btn" id="lbNext" aria-label="Next photo">&#8250;</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+    "use strict";
+
+    // =====================================================
+    //  EDIT ME: everything personal lives here
+    // =====================================================
+    const CONFIG = {
+        name: "Nega",
+
+        // Gallery tabs. "key" must match the keys in images.json
+        // (generate_images.py creates them from images/nega, images/friends, images/candids).
+        tabs: [
+            { key: "nega",    label: "Nega",               emoji: "💗", tagline: "The star of the show ⭐" },
+            { key: "friends", label: "Friends & Family",   emoji: "👯", tagline: "The people who love you the most 🫶" },
+            { key: "candids", label: "Candids",            emoji: "📸", tagline: "Unposed, unfiltered and unforgettable 😜" }
+        ],
+
+        // One soundtrack per album. If a file is missing, the default track plays instead.
+        tracks: {
+            default: "audio/leberch-happy-birthday-581704.mp3",
+            nega:    "audio/Munbe Vaa.mp3",
+            friends: "audio/Yaelae-Yealae-Dhosthu-Da.mp3",
+            candids: "audio/mama-s-boy-masstamilandev_JzlxvPpz.mp3",
+            cake:    "audio/riverbend-serenade.mp3"      // plays when the candles are blown out
+        },
+
+        slideMs: 2200,              // how long each photo stays on screen
+        videoPoster: "",            // optional, e.g. "videos/poster.jpg" for the play card background
+
+        reasons: [
+            { emoji: "😂", title: "Your Laugh",        text: "It's the kind that makes everyone else laugh too. Never lose it." },
+            { emoji: "🤗", title: "Your Heart",        text: "You make people feel seen and cared and make them feel Special Just being there." },
+            { emoji: "🌟", title: "Your Energy",       text: "Any room gets brighter the second you walk into it." },
+            { emoji: "🎧", title: "Your Jokes",      text: "Pretty Average!! 'Remember the Pazhamudhir Cholai'." },
+            { emoji: "💪", title: "Your Strength",     text: "You keep going, even on the days it's hard. Proud of you." },
+            { emoji: "🫶", title: "Your Weakness",    text: "None found! You're pretty much perfect, so let's move on" }
+        ],
+
+        letter:
+`Dear Nega,
+
+Happy Birthday! Hope this year will be full of Happiness and Joy and Laughter. You Deserve every bit of Happiness..
+
+Thank you for every laugh, every random chat and every moment that turned an ordinary day into a good one.
+
+I hope this year brings you everything you wish for, and then some.
+
+With lots of love 💗`,
+
+        candles: 5,
+        musicVolume: 0.6,
+        confettiSymbols: ["💗", "✨", "🎀", "🌸", "💕", "⭐"]
+    };
+
+    // =====================================================
+    //  HELPERS
+    // =====================================================
+    const $ = (id) => document.getElementById(id);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    $("heroName").textContent = CONFIG.name + "!";
+
+    // =====================================================
+    //  CONFETTI (single canvas, stops itself when idle)
+    // =====================================================
+    const confettiCanvas = $("confetti");
+    const cctx = confettiCanvas.getContext("2d");
+    let particles = [];
+    let confettiRunning = false;
+    let cw = 0, ch = 0, dpr = 1;
+
+    // lighter settings on small / low-power devices
+    const LOW_POWER = (navigator.hardwareConcurrency || 4) <= 4 || window.innerWidth < 600;
+    const AMOUNT_SCALE = LOW_POWER ? .7 : 1;
+    const MAX_PARTICLES = LOW_POWER ? 380 : 600;
+    const SPRITE_SIZES = [18, 26, 34];
+    const PAPER_COLORS = ["#ff5c9a", "#ff9ec4", "#ffd54a", "#ffffff", "#c9a7ff", "#7fe3c0", "#ff8fab"];
+    const spriteCache = new Map();
+
+    function sizeCanvas() {
+        const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (nextDpr !== dpr) spriteCache.clear();
+        dpr = nextDpr;
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        confettiCanvas.width = Math.round(cw * dpr);
+        confettiCanvas.height = Math.round(ch * dpr);
+    }
+    sizeCanvas();
+    window.addEventListener("resize", sizeCanvas, { passive: true });
+
+    // Everything is drawn once into a tiny canvas; per frame we only copy it.
+    function getEmoji(char, size) {
+        const key = char + size;
+        let sprite = spriteCache.get(key);
+        if (!sprite) {
+            const px = Math.ceil(size * 1.5 * dpr);
+            sprite = document.createElement("canvas");
+            sprite.width = sprite.height = px;
+            const g = sprite.getContext("2d");
+            g.font = `${size * dpr}px serif`;
+            g.textAlign = "center";
+            g.textBaseline = "middle";
+            g.fillText(char, px / 2, px / 2);
+            spriteCache.set(key, sprite);
+        }
+        return sprite;
+    }
+
+    function getPaper(color, shape) {
+        const key = color + shape;
+        let sprite = spriteCache.get(key);
+        if (!sprite) {
+            const W = shape === "streamer" ? 5 : shape === "dot" ? 8 : 12;
+            const H = shape === "streamer" ? 17 : shape === "dot" ? 8 : 7;
+            sprite = document.createElement("canvas");
+            sprite.width = Math.ceil(W * dpr);
+            sprite.height = Math.ceil(H * dpr);
+            const g = sprite.getContext("2d");
+            g.fillStyle = color;
+            if (shape === "dot") { g.beginPath(); g.arc(sprite.width / 2, sprite.height / 2, sprite.width / 2, 0, Math.PI * 2); g.fill(); }
+            else g.fillRect(0, 0, sprite.width, sprite.height);
+            spriteCache.set(key, sprite);
+        }
+        return sprite;
+    }
+
+    function addParticle(x, y, vx, vy) {
+        if (particles.length >= MAX_PARTICLES) return;
+        const paper = Math.random() < .72;
+        let sprite;
+        if (paper) {
+            const shapes = ["rect", "rect", "streamer", "dot"];
+            sprite = getPaper(PAPER_COLORS[(Math.random() * PAPER_COLORS.length) | 0], shapes[(Math.random() * shapes.length) | 0]);
+        } else {
+            const symbols = CONFIG.confettiSymbols;
+            sprite = getEmoji(symbols[(Math.random() * symbols.length) | 0], SPRITE_SIZES[(Math.random() * SPRITE_SIZES.length) | 0]);
+        }
+        particles.push({
+            x, y, vx, vy,
+            rot: Math.random() * 6.28,
+            vr: (Math.random() - .5) * .22,
+            flip: Math.random() * 6.28,
+            vf: .1 + Math.random() * .22,
+            paper,
+            sprite,
+            w: sprite.width / dpr,
+            h: sprite.height / dpr,
+            life: 1
+        });
+    }
+
+    function confettiRain(amount = 40) {
+        if (reduceMotion) return;
+        amount = Math.round(amount * AMOUNT_SCALE);
+        for (let i = 0; i < amount; i++) {
+            addParticle(Math.random() * cw, -30 - Math.random() * ch * .4, (Math.random() - .5) * 1.8, 1.6 + Math.random() * 2.4);
+        }
+        startConfetti();
+    }
+
+    // radial burst: pieces fly outward in every direction
+    function confettiBurst(x, y, amount = 16, power = 1) {
+        if (reduceMotion) return;
+        amount = Math.round(amount * AMOUNT_SCALE);
+        for (let i = 0; i < amount; i++) {
+            const a = Math.random() * 6.28;
+            const v = (3 + Math.random() * 9) * power;
+            addParticle(x, y, Math.cos(a) * v, Math.sin(a) * v - 2 * power);
+        }
+        startConfetti();
+    }
+
+    // directional cannon: angle in degrees (0 = right, -90 = straight up)
+    function confettiCannon(x, y, angle, spread, amount, power = 1) {
+        if (reduceMotion) return;
+        amount = Math.round(amount * AMOUNT_SCALE);
+        for (let i = 0; i < amount; i++) {
+            const a = (angle + (Math.random() - .5) * spread) * Math.PI / 180;
+            const v = (7 + Math.random() * 9) * power;
+            addParticle(x, y, Math.cos(a) * v, Math.sin(a) * v);
+        }
+        startConfetti();
+    }
+
+    // fade out everything currently on screen (used when you leave the cake section)
+    function confettiClear() {
+        for (const p of particles) { p.dying = true; p.life = Math.min(p.life, .7); }
+    }
+
+    function startConfetti() {
+        if (confettiRunning) return;
+        confettiRunning = true;
+        let last = performance.now();
+
+        function frame(now) {
+            const dt = Math.min((now - last) / 16.67, 2.5);
+            last = now;
+
+            cctx.setTransform(1, 0, 0, 1, 0, 0);
+            cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                const drag = Math.pow(p.paper ? .984 : .988, dt);
+                p.vx *= drag;
+                p.vy = p.vy * drag + .07 * dt;
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.rot += p.vr * dt;
+                p.flip += p.vf * dt;
+                if (p.dying) p.life -= .035 * dt;
+                else if (p.y > ch * .7) p.life -= .016 * dt;
+
+                if (p.y > ch + 40 || p.life <= 0 || p.x < -120 || p.x > cw + 120 || p.y < -700) {
+                    particles[i] = particles[particles.length - 1];
+                    particles.pop();
+                    continue;
+                }
+
+                const cos = Math.cos(p.rot), sin = Math.sin(p.rot);
+                const sy = p.paper ? Math.cos(p.flip) : 1;      // paper "flips" as it tumbles
+                cctx.setTransform(cos * dpr, sin * dpr, -sin * sy * dpr, cos * sy * dpr, p.x * dpr, p.y * dpr);
+                cctx.globalAlpha = p.life < 1 ? p.life : 1;
+                cctx.drawImage(p.sprite, -p.w / 2, -p.h / 2, p.w, p.h);
+            }
+
+            cctx.globalAlpha = 1;
+
+            if (particles.length) {
+                requestAnimationFrame(frame);
+            } else {
+                cctx.setTransform(1, 0, 0, 1, 0, 0);
+                cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                confettiRunning = false;
+            }
+        }
+        requestAnimationFrame(frame);
+    }
+
+    // =====================================================
+    //  MUSIC (one player, a different track for each album)
+    // =====================================================
+    const introScreen = $("introScreen");
+    const lightButton = $("lightButton");
+    const music = $("backgroundMusic");
+    const musicControl = $("musicControl");
+    const musicLabel = $("musicLabel");
+
+    let wantMusic = false;          // what the visitor wants (on / off)
+    let musicAvailable = true;
+    let currentSrc = "";
+    let fadeId = 0;
+    let switchToken = 0;
+    let inMemories = false;         // is the gallery section on screen?
+    let activeKey = CONFIG.tabs[0].key;
+    let musicProblem = "";          // plain-English reason when the music can't play
+    const failedTracks = new Set();
+
+    function trackFor(key) {
+        const src = CONFIG.tracks[key] || CONFIG.tracks.default;
+        return failedTracks.has(src) ? CONFIG.tracks.default : src;
+    }
+
+    let cakeMode = false;           // true while the cake-cutting song is playing
+
+    function desiredSrc() {
+        if (cakeMode) return trackFor("cake");
+        return trackFor(inMemories ? activeKey : "default");
+    }
+
+    function loadSrc(src) {
+        currentSrc = src;
+        music.src = src;
+    }
+
+    function fadeTo(target, ms = 800, done) {
+        cancelAnimationFrame(fadeId);
+        const from = music.volume;
+        const start = performance.now();
+        (function step(now) {
+            const t = Math.min((now - start) / ms, 1);
+            music.volume = Math.min(1, Math.max(0, from + (target - from) * t));
+            if (t < 1) fadeId = requestAnimationFrame(step);
+            else if (done) done();
+        })(start);
+    }
+
+    async function playMusic() {
+        if (!musicAvailable) return;
+        if (!currentSrc) loadSrc(desiredSrc());
+        try {
+            music.volume = 0;
+            await music.play();
+            fadeTo(CONFIG.musicVolume, 1200);
+            wantMusic = true;
+        } catch (e) {
+            wantMusic = false;
+        }
+        updateMusicUI();
+    }
+
+    function pauseMusic() {
+        wantMusic = false;
+        fadeTo(0, 500, () => music.pause());
+        updateMusicUI();
+    }
+
+    function updateMusicUI() {
+        musicControl.classList.toggle("playing", wantMusic);
+        musicControl.setAttribute("aria-pressed", String(wantMusic));
+        musicLabel.textContent = !musicAvailable ? "Can't play music 🔇" : wantMusic ? "Music On" : "Music Off";
+        musicControl.title = musicAvailable ? "" : (musicProblem || "Couldn't play " + CONFIG.tracks.default);
+    }
+
+    // crossfade to whichever track belongs to what's on screen
+    async function syncTrack() {
+        const src = desiredSrc();
+        if (src === currentSrc) return;
+        const token = ++switchToken;
+
+        if (!wantMusic) { loadSrc(src); return; }
+
+        await new Promise((resolve) => fadeTo(0, 400, resolve));
+        if (token !== switchToken) return;
+
+        loadSrc(src);
+        try {
+            await music.play();
+            fadeTo(CONFIG.musicVolume, 1000);
+        } catch (e) {
+            wantMusic = false;
+            updateMusicUI();
+        }
+    }
+
+    // cake song: plays while the cake section is on screen
+    function setCakeMode(on) {
+        if (on === cakeMode) return;
+        cakeMode = on;
+        syncTrack();
+    }
+
+    // a missing album track falls back to the default one
+    music.addEventListener("error", () => {
+        if (!currentSrc) return;
+        if (currentSrc !== CONFIG.tracks.default) {
+            failedTracks.add(currentSrc);
+            loadSrc(CONFIG.tracks.default);
+            if (wantMusic) music.play().then(() => fadeTo(CONFIG.musicVolume, 800)).catch(() => {});
+        } else {
+            musicAvailable = false;
+            wantMusic = false;
+            updateMusicUI();
+            diagnoseMusic(currentSrc);
+        }
+    });
+
+    // find out WHY it failed: missing/misspelled file, or a file the browser can't play
+    async function diagnoseMusic(src) {
+        musicProblem = "Couldn't play " + src;
+        try {
+            const r = await fetch(src, { method: "HEAD", cache: "no-store" });
+            musicProblem = r.ok
+                ? `Found ${src}, but the browser can't play it. It's probably not a real MP3. Convert it with a converter instead of renaming it.`
+                : `Can't find ${src} (error ${r.status}). Check that it's in the audio folder and the name matches exactly, including capital letters.`;
+        } catch (e) { /* offline or opened as a plain file */ }
+        console.warn(musicProblem);
+        updateMusicUI();
+    }
+
+    musicControl.addEventListener("click", () => {
+        if (!musicAvailable) {            // try again, in case the file was added since
+            musicAvailable = true;
+            failedTracks.clear();
+            loadSrc(desiredSrc());
+            playMusic();
+            return;
+        }
+        wantMusic ? pauseMusic() : playMusic();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (!wantMusic) return;
+        if (document.hidden) music.pause();
+        else music.play().catch(() => {});
+    });
+
+    // intro
+    (function makeStars() {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < 40; i++) {
+            const s = document.createElement("i");
+            s.style.left = Math.random() * 100 + "%";
+            s.style.top = Math.random() * 100 + "%";
+            s.style.animationDelay = (Math.random() * 3).toFixed(2) + "s";
+            frag.appendChild(s);
+        }
+        $("stars").appendChild(frag);
+    })();
+
+    lightButton.addEventListener("click", () => {
+        introScreen.classList.add("lit");
+        $("introIcon").textContent = "💡";
+        $("introTitle").textContent = "Let there be light!";
+        $("introText").textContent = "And let the birthday celebrations begin! 💗";
+        lightButton.textContent = "✨";
+        lightButton.disabled = true;
+
+        musicControl.classList.add("visible");
+        playMusic();
+        confettiRain(45);
+
+        setTimeout(() => {
+            introScreen.classList.add("hide");
+            document.body.classList.remove("locked");
+            setTimeout(() => { introScreen.hidden = true; introScreen.style.display = "none"; }, 1100);
+        }, 1800);
+    }, { once: true });
+
+    lightButton.focus({ preventScroll: true });
+
+    // =====================================================
+    //  SCROLL: progress bar, reveal, active nav
+    // =====================================================
+    const progress = $("progress");
+    let ticking = false;
+
+    // The menu stays visible at the very top and slides away once you scroll.
+    // Two thresholds (60 / 24) stop it flickering right at the edge.
+    const navEl = document.querySelector("nav");
+    let navHidden = false;
+
+    function updateNav() {
+        const y = window.scrollY;
+        if (!navHidden && y > 60) setNav(true);
+        else if (navHidden && y < 24) setNav(false);
+    }
+
+    function setNav(hide) {
+        navHidden = hide;
+        navEl.classList.toggle("nav-hidden", hide);
+        navEl.inert = hide;                 // hidden links can't be tabbed to
+    }
+
+    function updateProgress() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
+        updateNav();
+        ticking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(updateProgress); }
+    }, { passive: true });
+    updateProgress();
+
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+    const navLinks = [...document.querySelectorAll("nav a[href^='#']")];
+    const navMap = new Map(navLinks.map((a) => [a.getAttribute("href").slice(1), a]));
+
+    const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach((a) => a.classList.remove("active"));
+            const link = navMap.get(entry.target.id);
+            if (link) {
+                link.classList.add("active");
+                if (window.innerWidth <= 650) link.scrollIntoView({ inline: "center", block: "nearest" });
+            }
+        });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+
+    navMap.forEach((_, id) => { const s = $(id); if (s) navObserver.observe(s); });
+
+    // hero: pop the floating emojis
+    document.querySelectorAll("[data-pop]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const r = btn.getBoundingClientRect();
+            confettiBurst(r.left + r.width / 2, r.top + r.height / 2, 16);
+            btn.classList.add("pop");
+            setTimeout(() => btn.classList.remove("pop"), 1800);
+        });
+    });
+
+    // =====================================================
+    //  BACKGROUND DECOR (one light canvas: hearts, sparkles, glows)
+    // =====================================================
+    const decor = (function () {
+        const canvas = $("decorCanvas");
+        const g = canvas.getContext("2d");
+        const COLORS = ["#ff8fb8", "#ffa8c8", "#ff74a6", "#ffc2d9", "#e9a8ff", "#ffd9a0"];
+        const cache = new Map();
+        let w = 0, h = 0, dpr = 1, items = [];
+        let running = false, paused = false, last = 0, raf = 0, lastW = 0, lastH = 0;
+
+        function sprite(kind, size, color) {
+            const key = kind + size + color;
+            let s = cache.get(key);
+            if (s) return s;
+            const px = Math.ceil(size * 3 * dpr);
+            s = document.createElement("canvas");
+            s.width = s.height = px;
+            const x = s.getContext("2d");
+            const c = px / 2, u = size * dpr;
+
+            if (kind === "orb") {
+                const gr = x.createRadialGradient(c, c, 0, c, c, c);
+                gr.addColorStop(0, color + "cc");
+                gr.addColorStop(.4, color + "44");
+                gr.addColorStop(1, color + "00");
+                x.fillStyle = gr;
+                x.fillRect(0, 0, px, px);
+            } else {
+                x.shadowColor = color;
+                x.shadowBlur = u * .9;
+                x.fillStyle = kind === "star" ? "#ffffff" : color;
+                x.translate(c, c);
+                x.beginPath();
+                if (kind === "heart") {
+                    x.moveTo(0, u * .42);
+                    x.bezierCurveTo(-u * .95, -u * .05, -u * .55, -u * .78, 0, -u * .3);
+                    x.bezierCurveTo(u * .55, -u * .78, u * .95, -u * .05, 0, u * .42);
+                } else {
+                    x.moveTo(0, -u);
+                    x.quadraticCurveTo(u * .14, -u * .14, u, 0);
+                    x.quadraticCurveTo(u * .14, u * .14, 0, u);
+                    x.quadraticCurveTo(-u * .14, u * .14, -u, 0);
+                    x.quadraticCurveTo(-u * .14, -u * .14, 0, -u);
+                }
+                x.closePath();
+                x.fill();
+            }
+            cache.set(key, s);
+            return s;
+        }
+
+        function build() {
+            const count = Math.max(14, Math.min(34, Math.round(w * h / 52000)));
+            items = [];
+            for (let i = 0; i < count; i++) {
+                const depth = Math.random();                       // 0 = far, 1 = near
+                const roll = Math.random();
+                const kind = roll < .36 ? "heart" : roll < .7 ? "star" : "orb";
+                const base = kind === "orb" ? 16 + depth * 26 : kind === "heart" ? 7 + depth * 12 : 6 + depth * 10;
+                const size = Math.max(6, Math.round(base / 3) * 3);
+                const color = COLORS[(Math.random() * COLORS.length) | 0];
+                const s = sprite(kind, size, color);
+                items.push({
+                    kind, s,
+                    w: s.width / dpr, h: s.height / dpr,
+                    x: Math.random() * w,
+                    y: Math.random() * (h + 120),
+                    rise: 5 + depth * 20,                          // px per second (upwards)
+                    par: .04 + depth * .3,                         // scroll parallax
+                    amp: 6 + depth * 16,
+                    sw: .25 + Math.random() * .5,
+                    ph: Math.random() * 6.28,
+                    rot: Math.random() * 6.28,
+                    vr: kind === "star" ? (Math.random() - .5) * .5 : 0,
+                    tw: .8 + Math.random() * 1.6,
+                    alpha: kind === "orb" ? .35 + depth * .35 : .28 + depth * .45
+                });
+            }
+        }
+
+        function resize(force) {
+            dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+            const nw = window.innerWidth, nh = window.innerHeight;
+            // phones fire resize while the address bar slides, so ignore small height changes
+            if (!force && nw === lastW && Math.abs(nh - lastH) < 140) return;
+            lastW = nw; lastH = nh; w = nw; h = nh;
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+            cache.clear();
+            build();
+            if (reduceMotion) drawFrame(0, 0);
+        }
+
+        function drawFrame(t, dt) {
+            g.setTransform(1, 0, 0, 1, 0, 0);
+            g.clearRect(0, 0, canvas.width, canvas.height);
+            const sy = window.scrollY, span = h + 120;
+
+            for (const it of items) {
+                it.y -= it.rise * dt;
+                it.ph += it.sw * dt;
+                it.rot += it.vr * dt;
+
+                let y = it.y - sy * it.par;
+                y = ((y % span) + span) % span - 60;
+                const x = it.x + Math.sin(it.ph) * it.amp;
+                const a = it.alpha * (.65 + .35 * Math.sin(t * .001 * it.tw + it.ph));
+                const c = Math.cos(it.rot), s = Math.sin(it.rot);
+
+                g.globalAlpha = a;
+                g.setTransform(c * dpr, s * dpr, -s * dpr, c * dpr, x * dpr, y * dpr);
+                g.drawImage(it.s, -it.w / 2, -it.h / 2, it.w, it.h);
+            }
+            g.globalAlpha = 1;
+        }
+
+        function frame(t) {
+            if (paused || document.hidden) { running = false; return; }
+            const dt = Math.min((t - last) / 1000, .05);
+            last = t;
+            drawFrame(t, dt);
+            raf = requestAnimationFrame(frame);
+        }
+
+        function start() {
+            if (running || paused || document.hidden || reduceMotion) return;
+            running = true;
+            last = performance.now();
+            raf = requestAnimationFrame(frame);
+        }
+
+        let resizeTimer = 0;
+        window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => resize(false), 200); }, { passive: true });
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) start(); });
+
+        resize(true);
+        start();
+
+        return { pause(v) { paused = v; if (!v) start(); } };
+    })();
+
+    // =====================================================
+    //  MEMORIES: tabs + auto slideshow
+    // =====================================================
+    const show = $("show");
+    const stage = $("stage");
+    const slidesEl = $("slides");
+    const idleBadge = $("idleBadge");
+    const playBtn = $("playBtn");
+    const tabsEl = $("tabs");
+    const tagline = $("tagline");
+
+    const SLIDE_MS = CONFIG.slideMs;
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    stage.style.setProperty("--slide-ms", (SLIDE_MS + 1000) + "ms");
+    idleBadge.textContent = canHover ? "▶ Hover to play" : "▶ Tap to play";
+
+    let library = {};          // key -> [{ src }]
+    let photos = [];           // photos of the active tab
+    let slides = [];           // slide elements of the active tab
+    let cur = 0;
+    let playing = false;
+    let manualPause = false;   // user pressed pause while hovering
+    let timer = 0;
+
+    // position every slide relative to the current one
+    function layout() {
+        const n = slides.length;
+        if (!n) return;
+
+        slides.forEach((slide, i) => {
+            const d = (i - cur + n) % n;
+            let pos = "hide";
+            if (d === 0) pos = "0";
+            else if (d === 1) pos = "1";
+            else if (d === n - 1 && n > 2) pos = "prev";
+            else if (d === 2) pos = "2";
+
+            slide.dataset.pos = pos;
+            slide.setAttribute("aria-hidden", pos === "0" ? "false" : "true");
+            slide.querySelector(".expand").tabIndex = pos === "0" ? 0 : -1;
+        });
+
+        // load the next few pictures early so a transition never waits on a download
+        for (let k = -1; k <= 3; k++) {
+            const idx = (cur + k + n) % n;
+            const img = slides[idx].querySelector("img");
+            if (!img.src) img.src = photos[idx].thumb;
+        }
+    }
+
+    function schedule() {
+        clearTimeout(timer);
+        timer = setTimeout(async () => {
+            if (!playing || !slides.length) return;
+            const nextImg = slides[(cur + 1) % slides.length].querySelector("img");
+            if (nextImg.src && !nextImg.complete) {
+                await Promise.race([
+                    new Promise((resolve) => nextImg.addEventListener("load", resolve, { once: true })),
+                    wait(1500)
+                ]);
+            }
+            if (!playing) return;
+            if (cur === slides.length - 1 && nextAlbum()) return;   // album finished
+            go(cur + 1);
+        }, SLIDE_MS);
+    }
+
+    function go(i) {
+        const n = slides.length;
+        if (!n) return;
+        cur = (i + n) % n;
+        layout();
+        if (playing) schedule();
+    }
+
+    function play() {
+        if (playing || slides.length < 2) return;
+        playing = true;
+        stage.classList.add("playing");
+        playBtn.textContent = "❚❚";
+        playBtn.setAttribute("aria-label", "Pause slideshow");
+        schedule();
+    }
+
+    function pause() {
+        if (!playing) return;
+        playing = false;
+        clearTimeout(timer);
+        stage.classList.remove("playing");
+        playBtn.textContent = "▶";
+        playBtn.setAttribute("aria-label", "Play slideshow");
+    }
+
+    function buildSlides() {
+        slidesEl.textContent = "";
+        slides = photos.map((photo, i) => {
+            const slide = document.createElement("div");
+            slide.className = "slide";
+            slide.dataset.pos = "hide";
+            slide.style.setProperty("--rot", `${((i % 5) - 2) * 1.5}deg`);
+            // cards leave to the left or right alternately
+            slide.style.setProperty("--fly", i % 2 ? "65%" : "-165%");
+            slide.style.setProperty("--fly-rot", i % 2 ? "18deg" : "-18deg");
+            slide.style.setProperty("--fly-ry", i % 2 ? "30deg" : "-30deg");
+
+            const box = document.createElement("div");
+            box.className = "photo";
+
+            const img = document.createElement("img");
+            img.alt = `Memory ${i + 1}`;
+            img.decoding = "async";
+            img.addEventListener("load", () => img.classList.add("loaded"));
+
+            const expand = document.createElement("button");
+            expand.type = "button";
+            expand.className = "expand";
+            expand.setAttribute("aria-label", "View larger");
+            expand.textContent = "⤢";
+            expand.addEventListener("click", (e) => { e.stopPropagation(); openLightbox(i, expand); });
+
+            box.append(img, expand);
+            slide.appendChild(box);
+
+            // mouse: click opens the big view. touch: tap plays / pauses.
+            slide.addEventListener("click", () => {
+                if (slide.dataset.pos !== "0") return;
+                if (canHover) openLightbox(i, slide);
+                else playing ? pause() : play();
+            });
+
+            slidesEl.appendChild(slide);
+            return slide;
+        });
+    }
+
+    // the next album that has photos (null if this is the only one)
+    function albumAfter() {
+        const keys = CONFIG.tabs.map((t) => t.key);
+        for (let k = 1; k < keys.length; k++) {
+            const key = keys[(keys.indexOf(activeKey) + k) % keys.length];
+            if ((library[key] || []).length) return key;
+        }
+        return null;
+    }
+
+    // slideshow finished its album: carry on with the next one, still playing
+    function nextAlbum() {
+        const key = albumAfter();
+        if (!key) return false;
+        const was = playing;
+        renderTab(key);
+        if (was) play();
+        return true;
+    }
+
+    function renderTab(key) {
+        pause();
+        manualPause = false;
+        activeKey = key;
+        photos = library[key] || [];
+        cur = 0;
+
+        const tab = CONFIG.tabs.find((t) => t.key === key);
+        tagline.textContent = tab.tagline || "";
+
+        tabsEl.querySelectorAll(".tab").forEach((b) => {
+            const on = b.dataset.key === key;
+            b.setAttribute("aria-selected", String(on));
+            b.tabIndex = on ? 0 : -1;
+        });
+
+        const empty = photos.length === 0;
+        show.classList.toggle("empty", empty);
+        stage.classList.toggle("empty", empty);
+
+        // the whole stack glides in whenever you switch album
+        slidesEl.classList.remove("enter");
+        void slidesEl.offsetWidth;
+        slidesEl.classList.add("enter");
+
+        if (empty) {
+            slides = [];
+            slidesEl.innerHTML = `<div class="no-photos">No photos here yet. 💗<br>Add some to <strong>images/${key}</strong> and run <strong>generate_images.py</strong>.</div>`;
+        } else {
+            buildSlides();
+            layout();
+            if (canHover && show.matches(":hover")) play();
+        }
+
+        syncTrack();
+    }
+
+    // tabs
+    CONFIG.tabs.forEach((t) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tab";
+        b.dataset.key = t.key;
+        b.setAttribute("role", "tab");
+        b.textContent = `${t.emoji} ${t.label}`;
+        b.addEventListener("click", () => { if (t.key !== activeKey) renderTab(t.key); });
+        tabsEl.appendChild(b);
+    });
+
+    tabsEl.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const keys = CONFIG.tabs.map((t) => t.key);
+        const next = (keys.indexOf(activeKey) + (e.key === "ArrowRight" ? 1 : -1) + keys.length) % keys.length;
+        renderTab(keys[next]);
+        tabsEl.querySelector(`[data-key="${keys[next]}"]`).focus();
+    });
+
+    // controls
+    $("prevBtn").addEventListener("click", () => go(cur - 1));
+    $("nextBtn").addEventListener("click", () => go(cur + 1));
+    playBtn.addEventListener("click", () => {
+        if (playing) { manualPause = true; pause(); }
+        else { manualPause = false; play(); }
+    });
+
+    // desktop: hovering starts the slideshow, leaving pauses it
+    show.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "touch" || manualPause) return;
+        play();
+    });
+
+    show.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "touch") return;
+        manualPause = false;
+        pause();
+    });
+
+    document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+
+    // pause when scrolled away, and switch the music to this album while it's on screen
+    new IntersectionObserver((entries) => {
+        inMemories = entries[0].isIntersecting;
+        if (!inMemories) pause();
+        syncTrack();
+    }, { threshold: .3 }).observe($("memories"));
+
+    async function loadMemories() {
+        try {
+            const response = await fetch("images.json", { cache: "no-cache" });
+            if (!response.ok) throw new Error("Could not load images.json");
+
+            const raw = await response.json();
+            // old format (one flat list) still works: it all goes under the first tab
+            const data = Array.isArray(raw) ? { [CONFIG.tabs[0].key]: raw } : raw;
+
+            CONFIG.tabs.forEach((t) => {
+                const list = Array.isArray(data[t.key]) ? data[t.key] : [];
+                library[t.key] = list.map((item) => {
+                    const full = encodeURI(typeof item === "string" ? item : item.src);
+                    const thumb = (typeof item === "object" && item.thumb) ? encodeURI(item.thumb) : full;
+                    return { src: full, thumb };
+                });
+            });
+
+            const first = CONFIG.tabs.find((t) => library[t.key].length) || CONFIG.tabs[0];
+            renderTab(first.key);
+        } catch (error) {
+            console.error(error);
+            CONFIG.tabs.forEach((t) => { library[t.key] = []; });
+            renderTab(CONFIG.tabs[0].key);
+            slidesEl.innerHTML = `<div class="no-photos">Couldn't find your photos yet. 💗<br>Run <strong>generate_images.py</strong> to create images.json.</div>`;
+        }
+    }
+
+    loadMemories();
+
+    // =====================================================
+    //  LIGHTBOX (keeps the slideshow going, fades between photos)
+    // =====================================================
+    const lightbox = $("lightbox");
+    const lbContent = $("lightboxContent");
+    const lbStage = $("lbStage");
+    const lbPlayBtn = $("lbPlay");
+    const lbCards = [...lbStage.querySelectorAll(".lb-card")];
+
+    let lbFront = 0;              // which of the two cards is currently visible
+    let lbShown = false;          // has a photo been shown since opening?
+    let lbIndex = 0;
+    let lbOpener = null;
+    let lbPlaying = false;
+    let lbTimer = 0;
+    let lbToken = 0;
+    let lbCloseTimer = 0;
+    let lbBusy = false;           // a transition is running
+    let lbPending = null;         // latest request made during a transition
+    let lbAnims = [];
+
+    const LB_EASE = "cubic-bezier(.6, 0, .2, 1)";
+    const LB_SETTLE = "cubic-bezier(.22, 1, .36, 1)";
+
+    function preload(src) {
+        const im = new Image();
+        im.src = src;
+        return im.decode ? im.decode().catch(() => {}) : Promise.resolve();
+    }
+
+    function paintCard(card, src, alt) {
+        card.querySelectorAll("img").forEach((im) => {
+            im.src = src;
+            im.alt = im.classList.contains("fg") ? alt : "";
+        });
+    }
+
+    function lbSchedule() {
+        clearTimeout(lbTimer);
+        if (lbPlaying && lightbox.open && photos.length > 1) {
+            lbTimer = setTimeout(() => {
+                if (lbIndex === photos.length - 1 && albumAfter()) {
+                    nextAlbum();                 // switch album behind the scenes…
+                    showPhoto(0, 1);             // …and keep the viewer going
+                } else showPhoto(lbIndex + 1, 1);
+            }, Math.max(900, SLIDE_MS - 300));
+        }
+    }
+
+    // Layered Polaroid cards: the current card swings away while the next one
+    // rises from behind (or, going back, swings in on top). Only transform and
+    // opacity animate, so it stays smooth, and the picture is decoded first so
+    // nothing flickers.
+    async function showPhoto(i, dir = 1, first = false) {
+        clearTimeout(lbTimer);
+        if (lbBusy) { lbPending = { i, dir }; return; }
+        lbBusy = true;
+
+        const n = photos.length;
+        lbIndex = (i + n) % n;
+        const src = photos[lbIndex].src;
+        const token = ++lbToken;
+
+        await preload(src);
+        if (token !== lbToken || !lightbox.open) return;
+
+        lbAnims.forEach((a) => a.cancel());
+        lbAnims = [];
+
+        const front = lbCards[lbFront];
+        const back = lbCards[1 - lbFront];
+        paintCard(back, src, `Memory ${lbIndex + 1}`);
+
+        const REST = "translate3d(0,0,0) rotate(0deg) rotateY(0deg)";
+        const away = (d) => `translate3d(${-62 * d}%, -7%, 0) rotate(${-13 * d}deg) rotateY(${26 * d}deg)`;
+        const anim = (el, frames, opts) => { const a = el.animate(frames, { fill: "both", ...opts }); lbAnims.push(a); return a; };
+
+        // resting states, applied once the animations end
+        back.style.opacity = "1";  back.style.transform = "none";
+        front.style.opacity = "0"; front.style.transform = "none";
+
+        const D = 880;
+
+        if (reduceMotion) {
+            anim(back, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+            anim(front, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
+        } else if (first || !lbShown) {
+            back.style.zIndex = 2;
+            anim(back, [
+                { transform: "translate3d(0,6%,0) scale(.9) rotate(4deg)", opacity: 0 },
+                { transform: REST, opacity: 1 }
+            ], { duration: 760, easing: LB_SETTLE });
+        } else if (dir >= 0) {
+            // next: the front card flies off to the left, the next rises from behind
+            front.style.zIndex = 3;
+            back.style.zIndex = 2;
+            anim(front, [{ transform: REST, opacity: 1 }, { transform: away(1), opacity: 0 }], { duration: D, easing: LB_EASE });
+            anim(back, [
+                { transform: "translate3d(0,7%,0) scale(.9) rotate(3deg)", opacity: 0 },
+                { opacity: 1, offset: .45 },
+                { transform: REST, opacity: 1 }
+            ], { duration: D + 140, delay: 60, easing: LB_SETTLE });
+        } else {
+            // previous: the earlier card swings back in over the top
+            back.style.zIndex = 3;
+            front.style.zIndex = 2;
+            anim(back, [{ transform: away(1), opacity: 0 }, { opacity: 1, offset: .35 }, { transform: REST, opacity: 1 }], { duration: D + 100, easing: LB_SETTLE });
+            anim(front, [
+                { transform: REST, opacity: 1 },
+                { transform: "translate3d(0,6%,0) scale(.9) rotate(-3deg)", opacity: 0 }
+            ], { duration: D, delay: 120, easing: LB_EASE });
+        }
+
+        if (!reduceMotion) {
+            // the picture settles slowly and a soft light sweeps across it
+            anim(back.querySelector(".fg"), [{ transform: "scale(1.1)" }, { transform: "scale(1)" }], { duration: 1300, easing: LB_SETTLE });
+            anim(back.querySelector(".shine"), [
+                { transform: "translateX(-130%)", opacity: 0 },
+                { opacity: 1, offset: .3 },
+                { transform: "translateX(130%)", opacity: 0 }
+            ], { duration: 1000, delay: 350, easing: "ease-out" });
+        }
+
+        try {
+            await Promise.all(lbAnims.map((a) => a.finished.catch(() => {})));
+        } finally {
+            if (token === lbToken) {
+                lbFront = 1 - lbFront;
+                lbShown = true;
+                lbBusy = false;
+            }
+        }
+        if (token !== lbToken || !lightbox.open) return;
+
+        // warm up the neighbours for the next move
+        preload(photos[(lbIndex + 1) % n].src);
+        preload(photos[(lbIndex - 1 + n) % n].src);
+
+        if (lbPending) {
+            const p = lbPending;
+            lbPending = null;
+            showPhoto(p.i, p.dir);
+        } else {
+            lbSchedule();
+        }
+    }
+
+    function setLbPlaying(on) {
+        lbPlaying = on;
+        lbPlayBtn.textContent = on ? "❚❚" : "▶";
+        lbPlayBtn.setAttribute("aria-label", on ? "Pause slideshow" : "Play slideshow");
+        if (on && !lbBusy) lbSchedule(); else clearTimeout(lbTimer);
+    }
+
+    function openLightbox(index, opener) {
+        pause();
+        decor.pause(true);
+        lbOpener = opener || null;
+        const multi = photos.length > 1;
+        $("lbPrev").style.display = $("lbNext").style.display = lbPlayBtn.style.display = multi ? "" : "none";
+
+        clearTimeout(lbCloseTimer);
+        if (!lightbox.open) lightbox.showModal();
+        document.documentElement.classList.add("lb-open");
+        requestAnimationFrame(() => requestAnimationFrame(() => lightbox.classList.add("show")));
+
+        // start from a clean stage
+        lbAnims.forEach((a) => a.cancel());
+        lbAnims = [];
+        lbCards.forEach((c) => { c.style.opacity = "0"; c.style.transform = "none"; });
+        lbShown = false;
+        lbBusy = false;
+        lbPending = null;
+
+        lbPlaying = multi;
+        lbPlayBtn.textContent = "❚❚";
+        lbPlayBtn.setAttribute("aria-label", "Pause slideshow");
+
+        showPhoto(index, 1, true);
+        $("closeLightbox").focus();
+    }
+
+    function hideLightbox() {
+        if (!lightbox.open || !lightbox.classList.contains("show")) return;
+        lbPlaying = false;
+        clearTimeout(lbTimer);
+        lbToken++;
+        lbBusy = false;
+        lbPending = null;
+        lbAnims.forEach((a) => a.cancel());
+        lbAnims = [];
+        lightbox.classList.remove("show");
+        document.documentElement.classList.remove("lb-open");
+        decor.pause(false);
+        clearTimeout(lbCloseTimer);
+        lbCloseTimer = setTimeout(() => { if (lightbox.open) lightbox.close(); }, 320);
+        if (lbOpener) lbOpener.focus({ preventScroll: true });
+        go(lbIndex);                                   // stay on the photo you were viewing
+        if (canHover && show.matches(":hover") && !manualPause) play();
+    }
+
+    $("closeLightbox").addEventListener("click", hideLightbox);
+    $("lbPrev").addEventListener("click", () => showPhoto(lbIndex - 1, -1));
+    $("lbNext").addEventListener("click", () => showPhoto(lbIndex + 1, 1));
+    lbPlayBtn.addEventListener("click", () => setLbPlaying(!lbPlaying));
+
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) hideLightbox(); });
+    lightbox.addEventListener("cancel", (e) => { e.preventDefault(); hideLightbox(); });
+
+    document.addEventListener("visibilitychange", () => {
+        if (!lightbox.open) return;
+        if (document.hidden) clearTimeout(lbTimer); else if (!lbBusy) lbSchedule();
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (!lightbox.open) return;
+        if (e.key === "Escape") hideLightbox();
+        else if (e.key === "ArrowLeft") showPhoto(lbIndex - 1, -1);
+        else if (e.key === "ArrowRight") showPhoto(lbIndex + 1, 1);
+        else if (e.key === "Tab") {
+            const f = [...lightbox.querySelectorAll("button")].filter((b) => b.offsetParent !== null || getComputedStyle(b).position === "fixed");
+            const first = f[0], last = f[f.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+    });
+
+    let touchX = null;
+    lbContent.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    lbContent.addEventListener("touchend", (e) => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) > 50) showPhoto(lbIndex + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // =====================================================
+    //  REASONS (flip cards)
+    // =====================================================
+    (function buildReasons() {
+        const grid = $("reasonGrid");
+        const frag = document.createDocumentFragment();
+
+        CONFIG.reasons.forEach((r, i) => {
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = "reason-card reveal";
+            card.style.setProperty("--d", `${i * 90}ms`);
+            card.setAttribute("aria-pressed", "false");
+
+            const inner = document.createElement("div");
+            inner.className = "reason-inner";
+
+            const front = document.createElement("div");
+            front.className = "reason-face";
+            front.innerHTML = `<span class="emoji"></span><span class="title"></span><span class="tap">tap to flip</span>`;
+            front.querySelector(".emoji").textContent = r.emoji;
+            front.querySelector(".title").textContent = r.title;
+
+            const back = document.createElement("div");
+            back.className = "reason-face reason-back";
+            back.textContent = r.text;
+
+            inner.append(front, back);
+            card.appendChild(inner);
+
+            card.addEventListener("click", () => {
+                const flipped = card.classList.toggle("flipped");
+                card.setAttribute("aria-pressed", String(flipped));
+                if (flipped) {
+                    const r2 = card.getBoundingClientRect();
+                    confettiBurst(r2.left + r2.width / 2, r2.top + r2.height / 2, 8);
+                }
+            });
+
+            frag.appendChild(card);
+            revealObserver.observe(card);
+        });
+
+        grid.appendChild(frag);
+    })();
+
+    // =====================================================
+    //  LETTER (typewriter)
+    // =====================================================
+    (function letter() {
+        const btn = $("envelopeBtn");
+        const box = $("letterBox");
+        const paper = $("letterPaper");
+        const hint = $("envelopeHint");
+        let typed = false;
+
+        btn.addEventListener("click", () => {
+            const open = box.classList.toggle("open");
+            btn.setAttribute("aria-expanded", String(open));
+            btn.textContent = open ? "💗" : "💌";
+            hint.textContent = open ? "Tap again to close" : "Tap the envelope";
+
+            if (open && !typed) {
+                typed = true;
+                confettiBurst(window.innerWidth / 2, window.innerHeight * .55, 14);
+                typeText(CONFIG.letter);
+            }
+        });
+
+        function typeText(text) {
+            if (reduceMotion) { paper.textContent = text; return; }
+            paper.classList.add("caret");
+            const start = performance.now();
+            const speed = 38;
+
+            (function step(now) {
+                const n = Math.min(Math.floor((now - start) / speed), text.length);
+                paper.textContent = text.slice(0, n);
+                if (n < text.length) requestAnimationFrame(step);
+                else paper.classList.remove("caret");
+            })(start);
+        }
+    })();
+
+    // =====================================================
+    //  CAKE (tap candles or blow them all out)
+    // =====================================================
+    (function cake() {
+        const NS = "http://www.w3.org/2000/svg";
+        const group = $("candles");
+        const wrap = $("cakeWrap");
+        const msg = $("cakeMessage");
+        const sub = $("cakeSub");
+        const btn = $("wishButton");
+        const n = CONFIG.candles;
+        const colors = ["#7ec8ff", "#ffd166", "#b79cff", "#6ee7b7", "#ff8fab"];
+        const candles = [];
+        let timers = [];
+        let blowing = false;
+        let actx = null;
+
+        btn.dataset.state = "lit";
+
+        const left = 80, right = 220;
+        for (let i = 0; i < n; i++) {
+            const x = n === 1 ? 150 : left + (i * (right - left)) / (n - 1);
+
+            const g = document.createElementNS(NS, "g");
+            g.setAttribute("class", "candle");
+            g.setAttribute("tabindex", "0");
+            g.setAttribute("role", "button");
+            g.setAttribute("aria-label", `Blow out candle ${i + 1}`);
+
+            g.innerHTML = `
+                <ellipse class="halo" cx="${x}" cy="50" rx="18" ry="24" fill="url(#flameGlow)"/>
+                <rect x="${x - 5}" y="66" width="10" height="46" rx="3" fill="${colors[i % colors.length]}"/>
+                <rect x="${x - 5}" y="80" width="10" height="5" fill="#fff" opacity=".6"/>
+                <rect x="${x - 5}" y="94" width="10" height="5" fill="#fff" opacity=".6"/>
+                <rect x="${x - .8}" y="59" width="1.6" height="8" rx=".8" fill="#6b4b3e"/>
+                <circle class="puff" style="--k:0;--dx:-7px" cx="${x}" cy="56" r="5" fill="url(#smokeGrad)"/>
+                <circle class="puff" style="--k:1;--dx:6px" cx="${x}" cy="56" r="4.5" fill="url(#smokeGrad)"/>
+                <circle class="puff" style="--k:2;--dx:-2px" cx="${x}" cy="56" r="4" fill="url(#smokeGrad)"/>
+                <circle class="ember" cx="${x}" cy="59" r="2.4" fill="#ff9d3c"/>
+                <g class="flame">
+                    <ellipse cx="${x}" cy="52" rx="8" ry="13" fill="#ffb347"/>
+                    <ellipse cx="${x}" cy="55" rx="4.5" ry="8" fill="#fff3b0"/>
+                </g>
+                <rect x="${x - 14}" y="28" width="28" height="48" fill="transparent"/>`;
+
+            g.addEventListener("click", () => tap(i));
+            g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tap(i); } });
+
+            group.appendChild(g);
+            candles.push(g);
+        }
+
+        const allOut = () => candles.every((c) => c.classList.contains("out"));
+
+        // ---- tiny synthesised sounds (no files needed) ----
+        function audio() {
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return null;
+                actx = actx || new AC();
+                if (actx.state === "suspended") actx.resume();
+                return actx;
+            } catch (e) { return null; }
+        }
+
+        function whoosh(strength = 1) {
+            const c = audio();
+            if (!c) return;
+            const dur = .5 + .4 * strength, t = c.currentTime;
+            const buf = c.createBuffer(1, Math.ceil(c.sampleRate * dur), c.sampleRate);
+            const d = buf.getChannelData(0);
+            for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+            const src = c.createBufferSource();
+            src.buffer = buf;
+            const f = c.createBiquadFilter();
+            f.type = "bandpass"; f.Q.value = .7;
+            f.frequency.setValueAtTime(450, t);
+            f.frequency.exponentialRampToValueAtTime(2200, t + dur * .7);
+            const gn = c.createGain();
+            gn.gain.setValueAtTime(0, t);
+            gn.gain.linearRampToValueAtTime(.2 * strength, t + dur * .3);
+            gn.gain.linearRampToValueAtTime(0, t + dur);
+            src.connect(f); f.connect(gn); gn.connect(c.destination);
+            src.start(t);
+        }
+
+        function sparkle() {
+            const c = audio();
+            if (!c) return;
+            [784, 988, 1175, 1568, 1976].forEach((freq, k) => {
+                const t = c.currentTime + k * .11;
+                const o = c.createOscillator(), gn = c.createGain();
+                o.type = "sine"; o.frequency.value = freq;
+                gn.gain.setValueAtTime(0, t);
+                gn.gain.linearRampToValueAtTime(.07, t + .02);
+                gn.gain.exponentialRampToValueAtTime(.0001, t + .9);
+                o.connect(gn); gn.connect(c.destination);
+                o.start(t); o.stop(t + 1);
+            });
+        }
+
+        // ---- the candle logic ----
+        function snuff(i) {
+            const c = candles[i];
+            if (c.classList.contains("out")) return;
+            c.classList.remove("gust");
+            c.classList.add("out");
+            c.setAttribute("aria-label", `Candle ${i + 1} is out`);
+
+            if (allOut()) celebrate();
+            else if (!blowing) {
+                const remaining = candles.filter((x) => !x.classList.contains("out")).length;
+                msg.textContent = remaining === 1 ? "Just one more! 🌬️" : `${remaining} to go... 🌬️`;
+            }
+        }
+
+        // tapping one candle: the flame leans and flutters, then goes out
+        function tap(i) {
+            const c = candles[i];
+            if (blowing || c.classList.contains("out") || c.classList.contains("gust")) return;
+            c.classList.add("gust");
+            whoosh(.4);
+            timers.push(setTimeout(() => snuff(i), 420));
+        }
+
+        // the big button: wind sweeps across, every flame flutters, then they go out one by one
+        function blowAll() {
+            if (blowing || allOut()) return;
+            blowing = true;
+            btn.disabled = true;
+            wrap.classList.add("blowing");
+            msg.textContent = "Make a wish... 🌬️";
+            whoosh(1);
+
+            timers.push(setTimeout(() => {
+                candles.forEach((c, i) => timers.push(setTimeout(() => snuff(i), i * 170)));
+            }, 1000));
+        }
+
+        function releaseBalloons() {
+            const layer = $("fxLayer");
+            if (!layer || reduceMotion) return;
+            const set = ["🎈", "🎈", "🎈", "💗", "🎀", "🎈", "✨", "🎈", "🎈", "🌸", "🎈"];
+            const count = LOW_POWER ? 7 : 11;
+            for (let i = 0; i < count; i++) {
+                const b = document.createElement("span");
+                b.className = "balloon";
+                b.textContent = set[i % set.length];
+                b.style.setProperty("--x", (4 + Math.random() * 90) + "vw");
+                b.style.setProperty("--s", (30 + Math.random() * 28) + "px");
+                b.style.setProperty("--t", (5.5 + Math.random() * 3) + "s");
+                b.style.setProperty("--sway", (Math.random() * 70 - 35) + "px");
+                b.style.animationDelay = (Math.random() * 1.2) + "s";
+                b.addEventListener("animationend", () => b.remove(), { once: true });
+                layer.appendChild(b);
+            }
+        }
+
+        function celebrate() {
+            blowing = false;
+            wrap.classList.remove("blowing");
+            msg.textContent = `Wish made! Happy Birthday, ${CONFIG.name}! 🎉`;
+            sub.textContent = "Keep it a secret or it won't come true 🤫";
+            btn.textContent = "Light the candles again 🕯️";
+            btn.dataset.state = "out";
+            btn.disabled = false;
+
+            startParty();
+            wrap.classList.add("party");
+            timers.push(setTimeout(() => wrap.classList.remove("party"), 2700));
+
+            const r = wrap.getBoundingClientRect();
+            const W = window.innerWidth, H = window.innerHeight;
+            const cx = r.left + r.width / 2;
+            const cy = Math.min(Math.max(r.top + r.height * .3, 90), H - 90);
+
+            // wave 1: a big burst from the cake plus a cannon from each bottom corner
+            confettiBurst(cx, cy, 150, 1.25);
+            confettiCannon(0, H, -58, 40, 90, 1.5);
+            confettiCannon(W, H, -122, 40, 90, 1.5);
+            // waves 2 and 3: more bursts, rain from the top, side cannons
+            timers.push(setTimeout(() => { confettiBurst(cx, cy, 90, 1); confettiRain(70); }, 350));
+            timers.push(setTimeout(() => {
+                confettiCannon(0, H * .6, -35, 40, 50, 1.3);
+                confettiCannon(W, H * .6, -145, 40, 50, 1.3);
+            }, 800));
+            timers.push(setTimeout(() => confettiRain(60), 1300));
+
+            releaseBalloons();
+            sparkle();
+        }
+
+        // the confetti keeps falling for as long as you stay on the cake section
+        let partyTimer = 0, partyTick = 0, inCake = false;
+
+        function stopParty() { clearInterval(partyTimer); partyTimer = 0; }
+
+        function startParty() {
+            stopParty();
+            partyTimer = setInterval(() => {
+                if (document.hidden || !inCake) return;
+                confettiRain(16);
+                if (++partyTick % 3 === 0) {
+                    const W = window.innerWidth, H = window.innerHeight;
+                    confettiCannon(0, H, -58, 40, 22, 1.2);
+                    confettiCannon(W, H, -122, 40, 22, 1.2);
+                }
+            }, 1100);
+        }
+
+        // song starts when you reach the cake; confetti and song end when you move on
+        new IntersectionObserver((entries) => {
+            inCake = entries[0].isIntersecting;
+            setCakeMode(inCake);
+            if (!inCake) { stopParty(); confettiClear(); }
+        }, { threshold: .3 }).observe($("cake"));
+
+        function relight() {
+            timers.forEach(clearTimeout);
+            timers = [];
+            blowing = false;
+            stopParty();
+            wrap.classList.remove("blowing", "party");
+            candles.forEach((c, i) => {
+                c.classList.remove("out", "gust");
+                c.setAttribute("aria-label", `Blow out candle ${i + 1}`);
+            });
+            msg.textContent = "Your birthday wish is waiting...";
+            sub.textContent = "Close your eyes, make a wish, then blow out the candles (you can tap them too!)";
+            btn.textContent = "Blow the candles! 🕯️";
+            btn.dataset.state = "lit";
+            btn.disabled = false;
+        }
+
+        btn.addEventListener("click", () => {
+            if (btn.dataset.state === "out") return relight();
+            blowAll();
+        });
+    })();
+
+    // =====================================================
+    //  FUNNY VIDEO (cover + one play button, tiny custom controls)
+    // =====================================================
+    (function funnyVideo() {
+        const tv = $("tv");
+        const video = $("surpriseVideo");
+        const cover = $("tvCover");
+        const label = $("coverLabel");
+        const bigPlay = $("bigPlay");
+        const toggle = $("tvToggle");
+        const full = $("tvFull");
+        const seek = $("tvSeek");
+        const fill = $("tvFill");
+
+        let musicBeforeVideo = false;
+
+        if (CONFIG.videoPoster) cover.style.backgroundImage = `linear-gradient(rgba(255,158,196,.55), rgba(255,216,107,.55)), url("${CONFIG.videoPoster}")`;
+
+        function start() {
+            tv.classList.add("started");
+            video.play().catch(() => {
+                tv.classList.remove("started");
+                label.textContent = "Couldn't play it 😅 Tap again!";
+            });
+        }
+
+        bigPlay.addEventListener("click", start);
+        cover.addEventListener("click", (e) => { if (e.target === cover) start(); });
+
+        function togglePlay() { video.paused ? video.play() : video.pause(); }
+
+        video.addEventListener("click", togglePlay);
+        toggle.addEventListener("click", togglePlay);
+
+        full.addEventListener("click", () => {
+            if (document.fullscreenElement) document.exitFullscreen();
+            else if (tv.requestFullscreen) tv.requestFullscreen();
+            else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+        });
+
+        seek.addEventListener("click", (e) => {
+            if (!video.duration) return;
+            const r = seek.getBoundingClientRect();
+            video.currentTime = ((e.clientX - r.left) / r.width) * video.duration;
+        });
+
+        // match the frame to the video's real shape (landscape or portrait), no black bars
+        video.addEventListener("loadedmetadata", () => {
+            if (video.videoWidth && video.videoHeight) {
+                tv.style.setProperty("--ar", (video.videoWidth / video.videoHeight).toFixed(4));
+            }
+        });
+
+        video.addEventListener("timeupdate", () => {
+            if (video.duration) fill.style.transform = `scaleX(${video.currentTime / video.duration})`;
+        });
+
+        video.addEventListener("play", () => {
+            toggle.textContent = "❚❚";
+            toggle.setAttribute("aria-label", "Pause");
+            // quiet the background music while the video plays
+            musicBeforeVideo = wantMusic;
+            if (wantMusic) { wantMusic = false; fadeTo(0, 500, () => music.pause()); updateMusicUI(); }
+        });
+
+        video.addEventListener("pause", () => {
+            toggle.textContent = "▶";
+            toggle.setAttribute("aria-label", "Play");
+            resumeMusic();
+        });
+
+        video.addEventListener("ended", () => {
+            tv.classList.remove("started");
+            label.textContent = "Watch it again 🔁";
+            video.currentTime = 0;
+            fill.style.transform = "scaleX(0)";
+            resumeMusic();
+        });
+
+        video.addEventListener("error", () => {
+            tv.classList.remove("started");
+            label.textContent = "Video not found 😅 Check videos/nega-birthday.mp4";
+        }, true);
+
+        function resumeMusic() {
+            if (musicBeforeVideo) { musicBeforeVideo = false; playMusic(); }
+        }
+
+        // pause the video when the section scrolls away
+        new IntersectionObserver((entries) => {
+            if (!entries[0].isIntersecting && !video.paused) video.pause();
+        }, { threshold: .1 }).observe(tv);
+    })();
+    </script>
+
+</body>
+</html>

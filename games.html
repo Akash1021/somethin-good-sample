@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffe1ed">
+    <title>Calm Corner 🌸</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #ff70a6;
+            --dark-pink: #e84383;
+            --soft: #fff0f5;
+            --text: #5a2a40;
+            --ease: cubic-bezier(.2, .8, .2, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        html, body { height: 100%; }
+
+        body {
+            font-family: 'Poppins', system-ui, sans-serif;
+            color: var(--text);
+            background: linear-gradient(160deg, #fff4f9, #ffe5f0 50%, #fff0f7);
+            overflow-x: hidden;
+        }
+
+        body.playing { overflow: hidden; overscroll-behavior: none; }
+
+        button { font-family: inherit; cursor: pointer; }
+        :focus-visible { outline: 3px solid var(--dark-pink); outline-offset: 3px; }
+
+        /* ================= SELECTION SCREEN ================= */
+
+        .menu {
+            position: relative;
+            min-height: 100%;
+            padding: max(28px, env(safe-area-inset-top)) 20px 48px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .menu::before, .menu::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .menu::before {
+            width: 60vmax; height: 60vmax; left: -22vmax; top: -22vmax;
+            background: radial-gradient(circle, rgba(255,190,214,.7), transparent 66%);
+            animation: float 26s ease-in-out infinite alternate;
+        }
+
+        .menu::after {
+            width: 56vmax; height: 56vmax; right: -24vmax; bottom: -24vmax;
+            background: radial-gradient(circle, rgba(238,205,255,.6), transparent 66%);
+            animation: float 32s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes float { to { transform: translate3d(7vmax, 6vmax, 0) scale(1.08); } }
+
+        .menu > * { position: relative; z-index: 1; }
+
+        .home-link {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.75);
+            color: var(--dark-pink);
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(232,67,131,.15);
+            transition: transform .25s var(--ease);
+        }
+
+        .home-link:hover { transform: translateX(-3px); }
+
+        .menu h1 {
+            margin-top: 28px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(34px, 7vw, 56px);
+            color: var(--dark-pink);
+            text-align: center;
+            animation: rise .9s var(--ease) both;
+        }
+
+        .menu .sub {
+            margin: 10px auto 34px;
+            max-width: 480px;
+            text-align: center;
+            line-height: 1.7;
+            opacity: .85;
+            animation: rise .9s .1s var(--ease) both;
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .cards {
+            width: min(1000px, 100%);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            text-align: left;
+            border: 0;
+            border-radius: 24px;
+            background: rgba(255,255,255,.8);
+            color: var(--text);
+            box-shadow: 0 10px 30px rgba(232,67,131,.12);
+            transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+            animation: rise .8s var(--ease) both;
+            animation-delay: calc(var(--i) * 80ms + 150ms);
+        }
+
+        .card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(232,67,131,.22); }
+        .card:active { transform: scale(.98); }
+
+        .card .icon {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 68px; height: 68px;
+            border-radius: 20px;
+            font-size: 34px;
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,.5);
+        }
+
+        .card strong { display: block; font-family: 'Fredoka', sans-serif; font-size: 20px; color: var(--dark-pink); }
+        .card span.d { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.5; opacity: .8; }
+
+        .menu .foot { margin-top: 34px; font-size: 13px; opacity: .65; text-align: center; }
+
+        /* ================= FULL-SCREEN GAME ================= */
+
+        .game-root {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 10;
+            overflow: hidden;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            animation: gameIn .6s ease both;
+        }
+
+        .game-root[hidden] { display: none; }
+
+        @keyframes gameIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .game-root canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            touch-action: none;
+        }
+
+        .game-root canvas.layer { pointer-events: none; }
+
+        /* minimal controls */
+        .g-top {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            z-index: 5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+            pointer-events: none;
+            transition: opacity .8s ease;
+        }
+
+        .g-right { display: flex; gap: 8px; }
+
+        .g-btn {
+            pointer-events: auto;
+            min-width: 42px; height: 42px;
+            padding: 0 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 0;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 500;
+            background: rgba(255,255,255,.72);
+            color: #c0306f;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: transform .2s ease, background .2s ease;
+        }
+
+        .g-btn:hover { transform: scale(1.06); }
+        .g-btn:active { transform: scale(.94); }
+
+        .game-root[data-tone="dark"] .g-btn { background: rgba(255,255,255,.14); color: #fff; }
+        .game-root[data-tone="dark"] .g-hint { color: rgba(255,255,255,.8); }
+        .game-root.idle .g-top { opacity: .28; }
+
+        .g-hint {
+            position: absolute;
+            left: 50%;
+            bottom: max(28px, env(safe-area-inset-bottom));
+            translate: -50% 0;
+            z-index: 4;
+            width: max-content;
+            max-width: 86vw;
+            text-align: center;
+            font-size: 15px;
+            letter-spacing: .02em;
+            color: rgba(150,40,90,.8);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+
+        .g-hint.show { opacity: 1; }
+        .game-root.has-pills .g-hint { bottom: calc(max(26px, env(safe-area-inset-bottom)) + 64px); }
+
+        .g-bottom {
+            position: absolute;
+            left: 0; right: 0;
+            bottom: max(26px, env(safe-area-inset-bottom));
+            z-index: 5;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            pointer-events: none;
+            flex-wrap: wrap;
+            padding: 0 12px;
+        }
+
+        .g-bottom:empty { display: none; }
+        .g-bottom .g-btn[aria-pressed="true"] { background: rgba(255,255,255,.9); color: #3c3c78; }
+
+        .breath-label {
+            position: absolute;
+            left: 50%; top: 50%;
+            translate: -50% -50%;
+            z-index: 3;
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(22px, 4.6vw, 36px);
+            color: rgba(255,255,255,.95);
+            text-shadow: 0 2px 22px rgba(120,70,200,.6);
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .breath-label.swap { animation: labelIn 1s ease both; }
+
+        @keyframes labelIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+        @media (prefers-reduced-motion: reduce) {
+            .menu::before, .menu::after { animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="menu" id="menu">
+        <a class="home-link" href="index.html">← Back to the birthday page</a>
+        <h1>Calm Corner 🌸</h1>
+        <p class="sub">Six gentle little worlds to unwind in. No scores, no timers, no winning.<br>Just breathe, play and let your shoulders drop.</p>
+        <div class="cards" id="cards"></div>
+        <p class="foot">Tip: turn sound on for soft pops, chimes and rain 🎧</p>
+    </main>
+
+    <section class="game-root" id="gameRoot" hidden aria-label="Game">
+        <canvas id="gameCanvas"></canvas>
+
+        <div class="g-top">
+            <button class="g-btn" id="gBack" aria-label="Back to games">← Games</button>
+            <div class="g-right" id="gRight">
+                <button class="g-btn" id="gSound" aria-label="Toggle sound">🔊</button>
+                <button class="g-btn" id="gFull" aria-label="Toggle full screen" hidden>⛶</button>
+            </div>
+        </div>
+
+        <div class="g-hint" id="gHint"></div>
+        <div class="g-bottom" id="gBottom"></div>
+    </section>
+
+<script>
+(() => {
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const TAU = Math.PI * 2;
+    const easeOut = k => 1 - Math.pow(1 - k, 3);
+    const easeInOut = k => 0.5 - Math.cos(Math.PI * k) / 2;
+    const backOut = k => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+
+    /* =========================================================
+       SOUND – everything is synthesised, no audio files needed
+       ========================================================= */
+    const Snd = (() => {
+        let ac = null, master, bus, noise, voices = 0;
+        let enabled = true;
+        try { enabled = localStorage.getItem("nega-games-sound") !== "0"; } catch (e) {}
+        const loops = new Set();
+        const PENTA = [0, 2, 4, 7, 9];
+
+        function ctx() {
+            if (!ac) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return null;
+                try {
+                    ac = new AC();
+                    master = ac.createGain();
+                    master.gain.value = enabled ? 1 : 0;
+                    master.connect(ac.destination);
+
+                    bus = ac.createGain();
+                    const d = ac.createDelay(1), fb = ac.createGain(), lp = ac.createBiquadFilter();
+                    d.delayTime.value = 0.28; fb.gain.value = 0.34;
+                    lp.type = "lowpass"; lp.frequency.value = 2200;
+                    bus.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(master);
+
+                    noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+                    const data = noise.getChannelData(0);
+                    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+                } catch (e) { ac = null; return null; }
+            }
+            if (ac.state === "suspended") ac.resume();
+            return ac;
+        }
+
+        const freq = i => 261.63 * Math.pow(2, (PENTA[((i % 5) + 5) % 5] + 12 * Math.floor(i / 5)) / 12);
+
+        function tone(f, dur = 1.4, vol = 0.16, type = "sine", wet = 0.55) {
+            const a = ctx();
+            if (!a || !enabled || voices > 22) return;
+            const t = a.currentTime;
+            const o = a.createOscillator(), g = a.createGain(), w = a.createGain();
+            o.type = type; o.frequency.value = f;
+            g.gain.setValueAtTime(0, t);
+            g.gain.linearRampToValueAtTime(vol, t + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            w.gain.value = wet;
+            o.connect(g); g.connect(master); g.connect(w); w.connect(bus);
+            voices++;
+            o.onended = () => { voices--; };
+            o.start(t); o.stop(t + dur + 0.05);
+        }
+
+        function note(i, vol = 0.14) { tone(freq(i), 1.6, vol, "sine", 0.6); tone(freq(i) * 2, 0.9, vol * 0.22, "triangle", 0.5); }
+        function plink(vol = 0.08) { tone(freq(10 + Math.floor(Math.random() * 6)), 0.9, vol, "sine", 0.7); }
+
+        function pop() {
+            const a = ctx();
+            if (!a || !enabled || voices > 22) return;
+            const t = a.currentTime;
+            const s = a.createBufferSource();
+            s.buffer = noise;
+            const bp = a.createBiquadFilter(), g = a.createGain();
+            bp.type = "bandpass"; bp.frequency.value = 900 + Math.random() * 1400; bp.Q.value = 0.9;
+            g.gain.setValueAtTime(0.5, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+            s.connect(bp); bp.connect(g); g.connect(master);
+            voices++; s.onended = () => { voices--; };
+            s.start(t, Math.random() * 1.5, 0.1);
+
+            const o = a.createOscillator(), og = a.createGain();
+            o.frequency.setValueAtTime(260 + Math.random() * 80, t);
+            o.frequency.exponentialRampToValueAtTime(80, t + 0.09);
+            og.gain.setValueAtTime(0.2, t);
+            og.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+            o.connect(og); og.connect(master);
+            o.start(t); o.stop(t + 0.12);
+        }
+
+        /* --- continuous layers: rain, sand scrape, breathing pad --- */
+        function noiseLoop(type, f, q, hp) {
+            const a = ctx();
+            if (!a) return null;
+            const s = a.createBufferSource(); s.buffer = noise; s.loop = true;
+            const bp = a.createBiquadFilter(); bp.type = type; bp.frequency.value = f; bp.Q.value = q;
+            const g = a.createGain(); g.gain.value = 0;
+            s.connect(bp);
+            if (hp) { const h = a.createBiquadFilter(); h.type = "highpass"; h.frequency.value = hp; bp.connect(h); h.connect(g); }
+            else bp.connect(g);
+            g.connect(master);
+            s.start();
+            const loop = {
+                set(level) { g.gain.setTargetAtTime(level, a.currentTime, 0.12); },
+                stop() { try { g.gain.setTargetAtTime(0, a.currentTime, 0.1); s.stop(a.currentTime + 0.5); } catch (e) {} loops.delete(loop); }
+            };
+            loops.add(loop);
+            return loop;
+        }
+
+        const rain = () => noiseLoop("bandpass", 1500, 0.35, 500) || { set() {}, stop() {} };
+        const scrape = () => noiseLoop("bandpass", 2200, 0.8) || { set() {}, stop() {} };
+
+        function pad() {
+            const a = ctx();
+            if (!a) return { set() {}, stop() {} };
+            const g = a.createGain(), lp = a.createBiquadFilter();
+            g.gain.value = 0; lp.type = "lowpass"; lp.frequency.value = 500;
+            lp.connect(g); g.connect(master); g.connect(bus);
+            const oscs = [[130.81, -4], [196, 5], [261.63, 0]].map(([f, d]) => {
+                const o = a.createOscillator(); o.type = "sine"; o.frequency.value = f; o.detune.value = d;
+                o.connect(lp); o.start(); return o;
+            });
+            const loop = {
+                set(level) {
+                    g.gain.setTargetAtTime(0.012 + 0.07 * level, a.currentTime, 0.25);
+                    lp.frequency.setTargetAtTime(280 + 700 * level, a.currentTime, 0.25);
+                },
+                stop() { try { g.gain.setTargetAtTime(0, a.currentTime, 0.15); oscs.forEach(o => o.stop(a.currentTime + 0.8)); } catch (e) {} loops.delete(loop); }
+            };
+            loops.add(loop);
+            return loop;
+        }
+
+        return {
+            unlock: ctx,
+            get enabled() { return enabled; },
+            setEnabled(v) {
+                enabled = v;
+                try { localStorage.setItem("nega-games-sound", v ? "1" : "0"); } catch (e) {}
+                if (ac) master.gain.setTargetAtTime(v ? 1 : 0, ac.currentTime, 0.05);
+            },
+            stopAll() { [...loops].forEach(l => l.stop()); },
+            tone, note, plink, pop, rain, scrape, pad
+        };
+    })();
+
+    /* =========================================================
+       GAME RUNNER – full-screen stage, controls, cleanup
+       ========================================================= */
+    const menu = $("menu"), root = $("gameRoot"), canvas = $("gameCanvas");
+    const gBack = $("gBack"), gSound = $("gSound"), gFull = $("gFull");
+    const gRight = $("gRight"), gHint = $("gHint"), gBottom = $("gBottom");
+    const games = {};
+    let current = null;      // { id, stop() }
+
+    root.addEventListener("contextmenu", e => e.preventDefault());
+
+    function bindPointer(el, h, signal) {
+        const pressed = new Set();
+        const pos = e => {
+            const r = el.getBoundingClientRect();
+            return { x: e.clientX - r.left, y: e.clientY - r.top, id: e.pointerId, pressed: pressed.has(e.pointerId), type: e.pointerType };
+        };
+        el.addEventListener("pointerdown", e => {
+            Snd.unlock();
+            pressed.add(e.pointerId);
+            try { el.setPointerCapture(e.pointerId); } catch (_) {}
+            h.down && h.down(pos(e));
+        }, { signal });
+        el.addEventListener("pointermove", e => { h.move && h.move(pos(e)); }, { signal });
+        const up = e => {
+            const p = pos(e);
+            pressed.delete(e.pointerId);
+            h.up && h.up(p);
+        };
+        el.addEventListener("pointerup", up, { signal });
+        el.addEventListener("pointercancel", up, { signal });
+    }
+
+    function runGame(id) {
+        const def = games[id];
+        const ctrl = new AbortController();
+        const sig = ctrl.signal;
+        const state = { w: 0, h: 0, dpr: 1 };
+        const resizeFns = [];
+        const extras = [];
+        let loopFn = null, raf = 0, last = 0, hintTimer = 0, idleTimer = 0, cleanup = null;
+
+        menu.hidden = true;
+        root.hidden = false;
+        document.body.classList.add("playing");
+        root.dataset.tone = def.tone;
+        root.style.background = def.bg;
+        gBottom.textContent = "";
+        document.title = def.title + " · Calm Corner";
+
+        const ctx = canvas.getContext("2d");
+
+        function fit() {
+            const r = root.getBoundingClientRect();
+            const nw = Math.max(1, Math.round(r.width)), nh = Math.max(1, Math.round(r.height));
+            const nd = Math.min(window.devicePixelRatio || 1, 2);
+            if (nw === state.w && nh === state.h && nd === state.dpr) return;
+
+            let snap = null;
+            if (def.keep && state.w && canvas.width) {
+                snap = document.createElement("canvas");
+                snap.width = canvas.width; snap.height = canvas.height;
+                snap.getContext("2d").drawImage(canvas, 0, 0);
+                snap.cssW = state.w; snap.cssH = state.h;
+            }
+            state.w = nw; state.h = nh; state.dpr = nd;
+            canvas.width = Math.round(nw * nd);
+            canvas.height = Math.round(nh * nd);
+            ctx.setTransform(nd, 0, 0, nd, 0, 0);
+            resizeFns.forEach(f => f(nw, nh, snap));
+        }
+
+        function hint(text, ms = 6000) {
+            gHint.textContent = text;
+            gHint.classList.add("show");
+            clearTimeout(hintTimer);
+            hintTimer = setTimeout(() => gHint.classList.remove("show"), ms);
+        }
+
+        function wake() {
+            root.classList.remove("idle");
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(() => root.classList.add("idle"), 3500);
+        }
+
+        const g = {
+            canvas, ctx, root, snd: Snd, signal: sig,
+            get w() { return state.w; },
+            get h() { return state.h; },
+            get dpr() { return state.dpr; },
+            onResize(f) { resizeFns.push(f); },
+            loop(f) { loopFn = f; },
+            pointer(h) { bindPointer(canvas, h, sig); },
+            hint,
+            add(el) { root.appendChild(el); extras.push(el); return el; },
+            button(label, title, fn) {
+                const b = document.createElement("button");
+                b.className = "g-btn"; b.textContent = label; b.setAttribute("aria-label", title); b.title = title;
+                b.addEventListener("click", fn, { signal: sig });
+                gRight.insertBefore(b, gSound);
+                extras.push(b);
+                return b;
+            },
+            pills(items, activeKey, fn) {
+                root.classList.add("has-pills");
+                const btns = items.map(([key, label]) => {
+                    const b = document.createElement("button");
+                    b.className = "g-btn"; b.textContent = label;
+                    b.setAttribute("aria-pressed", key === activeKey ? "true" : "false");
+                    b.addEventListener("click", () => {
+                        btns.forEach(x => x.setAttribute("aria-pressed", "false"));
+                        b.setAttribute("aria-pressed", "true");
+                        fn(key);
+                    }, { signal: sig });
+                    gBottom.appendChild(b);
+                    return b;
+                });
+                return btns;
+            }
+        };
+
+        fit();
+        window.addEventListener("resize", fit, { signal: sig });
+        window.addEventListener("orientationchange", () => setTimeout(fit, 250), { signal: sig });
+        document.addEventListener("fullscreenchange", () => setTimeout(fit, 60), { signal: sig });
+        root.addEventListener("pointermove", wake, { signal: sig });
+        root.addEventListener("pointerdown", wake, { signal: sig });
+        wake();
+
+        gSound.textContent = Snd.enabled ? "🔊" : "🔇";
+
+        cleanup = def.start(g) || null;
+        hint(def.hint);
+
+        function frame(t) {
+            raf = requestAnimationFrame(frame);
+            const dt = Math.min(0.05, last ? (t - last) / 1000 : 0.016);
+            last = t;
+            if (loopFn) loopFn(dt, t / 1000);
+        }
+        raf = requestAnimationFrame(frame);
+
+        current = {
+            id,
+            stop() {
+                ctrl.abort();
+                cancelAnimationFrame(raf);
+                clearTimeout(hintTimer); clearTimeout(idleTimer);
+                try { cleanup && cleanup(); } catch (e) {}
+                Snd.stopAll();
+                extras.forEach(el => el.remove());
+                gBottom.textContent = "";
+                root.classList.remove("has-pills");
+                gHint.classList.remove("show");
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                canvas.width = canvas.height = 1;
+                root.hidden = true;
+                menu.hidden = false;
+                document.body.classList.remove("playing");
+                document.title = "Calm Corner 🌸";
+                if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+            }
+        };
+    }
+
+    /* routing: #bubbles, #zen … with real back-button support */
+    function route() {
+        const id = location.hash.slice(1);
+        if (current) { current.stop(); current = null; }
+        if (games[id]) runGame(id);
+    }
+
+    function openGame(id) {
+        Snd.unlock();
+        history.pushState({ game: true }, "", "#" + id);
+        route();
+    }
+
+    function closeGame() {
+        if (history.state && history.state.game) history.back();
+        else { history.replaceState(null, "", location.pathname + location.search); route(); }
+    }
+
+    window.addEventListener("popstate", route);
+    gBack.addEventListener("click", closeGame);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && current) closeGame(); });
+
+    gSound.addEventListener("click", () => {
+        Snd.unlock();
+        Snd.setEnabled(!Snd.enabled);
+        gSound.textContent = Snd.enabled ? "🔊" : "🔇";
+        if (Snd.enabled) Snd.note(7, 0.1);
+    });
+
+    if (document.fullscreenEnabled) {
+        gFull.hidden = false;
+        gFull.addEventListener("click", () => {
+            if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+            else root.requestFullscreen().catch(() => {});
+        });
+    }
+
+    /* =========================================================
+       1. BUBBLE WRAP
+       ========================================================= */
+    games.bubbles = {
+        title: "Bubble Wrap", emoji: "🫧", tone: "light",
+        desc: "Pop every bubble. Drag your finger to pop a whole trail.",
+        hint: "Tap or drag across the bubbles",
+        bg: "linear-gradient(160deg, #ffe6f0, #ffc6dc 55%, #ffd9ea)",
+        start(g) {
+            const ctx = g.ctx;
+            let cols, rows, cw, ch, rad, spr, dent, sd, bubbles, remaining, refilling = 0, dirty = true;
+            const fx = [];
+
+            function makeSprite(S, popped) {
+                const c = document.createElement("canvas");
+                c.width = c.height = S;
+                const x = c.getContext("2d"), m = S / 2, r = S * 0.44;
+                if (!popped) {
+                    x.fillStyle = "rgba(190,60,110,.18)";
+                    x.beginPath(); x.ellipse(m, m + S * 0.05, r, r * 0.96, 0, 0, TAU); x.fill();
+                    const gr = x.createRadialGradient(m - r * 0.35, m - r * 0.4, r * 0.05, m, m, r);
+                    gr.addColorStop(0, "rgba(255,255,255,.96)");
+                    gr.addColorStop(0.35, "rgba(255,228,240,.78)");
+                    gr.addColorStop(1, "rgba(255,150,196,.6)");
+                    x.fillStyle = gr;
+                    x.beginPath(); x.arc(m, m, r, 0, TAU); x.fill();
+                    x.strokeStyle = "rgba(255,255,255,.9)"; x.lineWidth = S * 0.028; x.stroke();
+                    x.fillStyle = "rgba(255,255,255,.9)";
+                    x.beginPath(); x.ellipse(m - r * 0.36, m - r * 0.43, r * 0.22, r * 0.12, -0.7, 0, TAU); x.fill();
+                } else {
+                    const gr = x.createRadialGradient(m, m, r * 0.2, m, m, r);
+                    gr.addColorStop(0, "rgba(255,190,215,.15)");
+                    gr.addColorStop(1, "rgba(205,85,135,.3)");
+                    x.fillStyle = gr;
+                    x.beginPath(); x.arc(m, m, r * 0.94, 0, TAU); x.fill();
+                    x.strokeStyle = "rgba(205,85,135,.3)"; x.lineWidth = S * 0.025; x.stroke();
+                    x.strokeStyle = "rgba(255,255,255,.55)"; x.lineWidth = S * 0.02; x.lineCap = "round";
+                    x.beginPath(); x.moveTo(m - r * 0.4, m - r * 0.1); x.quadraticCurveTo(m, m + r * 0.15, m + r * 0.35, m - r * 0.2); x.stroke();
+                    x.beginPath(); x.moveTo(m - r * 0.2, m + r * 0.3); x.quadraticCurveTo(m + r * 0.1, m + r * 0.1, m + r * 0.4, m + r * 0.25); x.stroke();
+                }
+                return c;
+            }
+
+            function build() {
+                const w = g.w, h = g.h;
+                const target = clamp(Math.sqrt(w * h / 70), 46, 80);
+                cols = Math.max(3, Math.round(w / target));
+                cw = w / cols;
+                rows = Math.max(3, Math.round(h / cw));
+                ch = h / rows;
+                const S = Math.ceil(Math.min(cw, ch) * g.dpr);
+                sd = S / g.dpr;
+                rad = Math.min(cw, ch) * 0.44;
+                spr = makeSprite(S, false);
+                dent = makeSprite(S, true);
+                bubbles = [];
+                for (let r = 0; r < rows; r++)
+                    for (let c = 0; c < cols; c++)
+                        bubbles.push({ x: (c + 0.5) * cw, y: (r + 0.5) * ch, c, r, popped: false, s: 1, delay: 0 });
+                remaining = bubbles.length;
+                refilling = 0; fx.length = 0; dirty = true;
+            }
+
+            function pop(b) {
+                b.popped = true; remaining--;
+                fx.push({ x: b.x, y: b.y, t: 0 });
+                g.snd.pop();
+                dirty = true;
+                if (remaining === 0) {
+                    setTimeout(refill, 800);
+                    [0, 2, 4, 7, 9].forEach((n, i) => setTimeout(() => g.snd.note(5 + n % 5 + i, 0.09), i * 120));
+                }
+            }
+
+            function refill() {
+                if (remaining !== 0) return;
+                bubbles.forEach(b => { b.popped = false; b.s = 0; b.delay = (b.c + b.r) * 0.04; });
+                remaining = bubbles.length;
+                refilling = 1;
+                g.hint("Fresh bubbles ✨", 3000);
+            }
+
+            function hit(x, y) {
+                const c = Math.floor(x / cw), r = Math.floor(y / ch);
+                if (c < 0 || r < 0 || c >= cols || r >= rows) return;
+                const b = bubbles[r * cols + c];
+                if (b.popped || b.s < 0.85) return;
+                if (Math.hypot(x - b.x, y - b.y) < rad * 1.15) pop(b);
+            }
+
+            let lastP = null;
+            function drag(p) {
+                if (lastP) {
+                    const dx = p.x - lastP.x, dy = p.y - lastP.y;
+                    const n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / (rad * 0.6)));
+                    for (let i = 1; i <= n; i++) hit(lastP.x + dx * i / n, lastP.y + dy * i / n);
+                } else hit(p.x, p.y);
+                lastP = { x: p.x, y: p.y };
+            }
+
+            g.pointer({
+                down(p) { lastP = null; drag(p); },
+                move(p) { if (p.pressed) drag(p); },
+                up() { lastP = null; }
+            });
+
+            g.onResize(build);
+            build();
+
+            g.loop(dt => {
+                for (let i = fx.length - 1; i >= 0; i--) {
+                    fx[i].t += dt / 0.5;
+                    if (fx[i].t >= 1) fx.splice(i, 1);
+                }
+                if (refilling) {
+                    let done = true;
+                    for (const b of bubbles) {
+                        if (b.s >= 1) continue;
+                        done = false;
+                        if (b.delay > 0) b.delay -= dt; else b.s = Math.min(1, b.s + dt * 2.6);
+                    }
+                    if (done) refilling = 0;
+                    dirty = true;
+                }
+                if (!dirty && !fx.length) return;
+                dirty = false;
+
+                ctx.clearRect(0, 0, g.w, g.h);
+                for (const b of bubbles) {
+                    if (b.popped) ctx.drawImage(dent, b.x - sd / 2, b.y - sd / 2, sd, sd);
+                    else if (b.s >= 1) ctx.drawImage(spr, b.x - sd / 2, b.y - sd / 2, sd, sd);
+                    else if (b.s > 0) {
+                        const k = backOut(b.s) * sd;
+                        ctx.drawImage(spr, b.x - k / 2, b.y - k / 2, k, k);
+                    }
+                }
+                for (const f of fx) {
+                    const k = easeOut(f.t);
+                    ctx.strokeStyle = `rgba(255,255,255,${(1 - f.t) * 0.9})`;
+                    ctx.lineWidth = 2.2 * (1 - f.t) + 0.5;
+                    ctx.beginPath(); ctx.arc(f.x, f.y, rad * (0.9 + 0.7 * k), 0, TAU); ctx.stroke();
+                    ctx.fillStyle = `rgba(255,120,175,${(1 - f.t) * 0.85})`;
+                    for (let i = 0; i < 7; i++) {
+                        const a = i / 7 * TAU + 0.4, d = rad * (0.4 + 1.1 * k);
+                        ctx.beginPath(); ctx.arc(f.x + Math.cos(a) * d, f.y + Math.sin(a) * d, 3 * (1 - f.t) + 0.4, 0, TAU); ctx.fill();
+                    }
+                }
+            });
+        }
+    };
+
+    /* =========================================================
+       2. ZEN GARDEN
+       ========================================================= */
+    games.zen = {
+        title: "Zen Garden", emoji: "🪨", tone: "light", keep: true,
+        desc: "Drag a little rake through the sand and draw soft patterns.",
+        hint: "Drag to rake the sand",
+        bg: "#efe0c6",
+        start(g) {
+            const ctx = g.ctx;
+            const rockCv = document.createElement("canvas");
+            rockCv.className = "layer";
+            g.add(rockCv);
+            const base = document.createElement("canvas");
+            let rocks = [], smoothing = 0;
+
+            function layout(w, h) {
+                const m = Math.min(w, h);
+                rocks = [
+                    { x: w * 0.26, y: h * 0.4, r: m * 0.075 },
+                    { x: w * 0.71, y: h * 0.62, r: m * 0.1 },
+                    { x: w * 0.57, y: h * 0.24, r: m * 0.045 },
+                    { x: w * 0.2, y: h * 0.78, r: m * 0.04 }
+                ];
+            }
+
+            function paintBase(w, h, d) {
+                base.width = w * d; base.height = h * d;
+                const b = base.getContext("2d");
+                b.setTransform(d, 0, 0, d, 0, 0);
+                const gr = b.createLinearGradient(0, 0, w, h);
+                gr.addColorStop(0, "#f3e6cd"); gr.addColorStop(1, "#e6d3b0");
+                b.fillStyle = gr; b.fillRect(0, 0, w, h);
+                const n = Math.round(w * h / 260);
+                for (let i = 0; i < n; i++) {
+                    b.fillStyle = Math.random() < 0.5 ? "rgba(120,90,50,.07)" : "rgba(255,255,255,.22)";
+                    b.fillRect(Math.random() * w, Math.random() * h, 1.4, 1.4);
+                }
+                // calm ripples around the stones
+                for (const r of rocks) {
+                    for (let k = 1; k <= 4; k++) {
+                        const rr = r.r + 12 + k * 13;
+                        b.strokeStyle = "rgba(120,90,50,.2)"; b.lineWidth = 2.6;
+                        b.beginPath(); b.arc(r.x, r.y, rr, 0, TAU); b.stroke();
+                        b.strokeStyle = "rgba(255,252,240,.65)"; b.lineWidth = 1.8;
+                        b.beginPath(); b.arc(r.x, r.y, rr + 2.6, 0, TAU); b.stroke();
+                    }
+                }
+            }
+
+            function paintRocks(w, h, d) {
+                rockCv.width = w * d; rockCv.height = h * d;
+                const x = rockCv.getContext("2d");
+                x.setTransform(d, 0, 0, d, 0, 0);
+                for (const r of rocks) {
+                    x.fillStyle = "rgba(70,50,20,.28)";
+                    x.beginPath(); x.ellipse(r.x + r.r * 0.18, r.y + r.r * 0.6, r.r * 1.15, r.r * 0.5, 0, 0, TAU); x.fill();
+                    const gr = x.createRadialGradient(r.x - r.r * 0.35, r.y - r.r * 0.45, r.r * 0.1, r.x, r.y, r.r * 1.1);
+                    gr.addColorStop(0, "#b9b3aa"); gr.addColorStop(0.55, "#827b73"); gr.addColorStop(1, "#4f4a45");
+                    x.fillStyle = gr;
+                    x.beginPath();
+                    for (let i = 0; i <= 24; i++) {
+                        const a = i / 24 * TAU, k = 1 + 0.08 * Math.sin(a * 3 + r.x) + 0.05 * Math.sin(a * 5 + r.y);
+                        const px = r.x + Math.cos(a) * r.r * 1.05 * k, py = r.y + Math.sin(a) * r.r * 0.88 * k;
+                        i ? x.lineTo(px, py) : x.moveTo(px, py);
+                    }
+                    x.closePath(); x.fill();
+                    x.fillStyle = "rgba(255,255,255,.22)";
+                    x.beginPath(); x.ellipse(r.x - r.r * 0.3, r.y - r.r * 0.4, r.r * 0.35, r.r * 0.18, -0.6, 0, TAU); x.fill();
+                }
+            }
+
+            function blocked(x, y) {
+                for (const r of rocks) if (Math.hypot(x - r.x, (y - r.y) * 1.1) < r.r * 1.1 + 4) return true;
+                return false;
+            }
+
+            g.onResize((w, h, snap) => {
+                layout(w, h);
+                paintBase(w, h, g.dpr);
+                paintRocks(w, h, g.dpr);
+                ctx.drawImage(base, 0, 0, w, h);
+                if (snap) ctx.drawImage(snap, 0, 0, snap.cssW, snap.cssH);
+            });
+            layout(g.w, g.h);
+            paintBase(g.w, g.h, g.dpr);
+            paintRocks(g.w, g.h, g.dpr);
+            ctx.drawImage(base, 0, 0, g.w, g.h);
+
+            g.button("✨ Smooth", "Smooth the sand", () => { smoothing = 1; g.snd.note(9, 0.08); });
+
+            const scrape = g.snd.scrape();
+            let last = null, dir = { x: 1, y: 0 }, speed = 0, lastT = 0;
+
+            function rake(p) {
+                const now = performance.now();
+                if (!last) { last = { x: p.x, y: p.y }; lastT = now; return; }
+                const dx = p.x - last.x, dy = p.y - last.y, d = Math.hypot(dx, dy);
+                if (d < 2.5) return;
+                dir.x += (dx / d - dir.x) * 0.35; dir.y += (dy / d - dir.y) * 0.35;
+                const dl = Math.hypot(dir.x, dir.y) || 1, ux = dir.x / dl, uy = dir.y / dl;
+                const px = -uy, py = ux;
+                const SP = g.w < 600 ? 11 : 15;
+
+                for (let k = -2; k <= 2; k++) {
+                    const o = k * SP;
+                    const ax = last.x + px * o, ay = last.y + py * o, bx = p.x + px * o, by = p.y + py * o;
+                    if (blocked(bx, by)) continue;
+                    ctx.lineCap = "round";
+                    ctx.strokeStyle = "rgba(120,88,45,.34)"; ctx.lineWidth = 3.4;
+                    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+                    ctx.strokeStyle = "rgba(255,251,238,.75)"; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(ax + px * 3, ay + py * 3); ctx.lineTo(bx + px * 3, by + py * 3); ctx.stroke();
+                }
+                speed = d / Math.max(8, now - lastT) * 1000;
+                lastT = now;
+                last = { x: p.x, y: p.y };
+                scrape.set(clamp(speed / 1500, 0, 1) * 0.5);
+            }
+
+            g.pointer({
+                down(p) { last = null; rake(p); },
+                move(p) { if (p.pressed) rake(p); },
+                up() { last = null; scrape.set(0); }
+            });
+
+            g.loop(dt => {
+                if (smoothing > 0) {
+                    ctx.globalAlpha = 0.14;
+                    ctx.drawImage(base, 0, 0, g.w, g.h);
+                    ctx.globalAlpha = 1;
+                    smoothing -= dt / 1.3;
+                    if (smoothing <= 0) ctx.drawImage(base, 0, 0, g.w, g.h);
+                }
+                scrape.set(0);   // fades out when the finger stops
+            });
+
+            return () => scrape.stop();
+        }
+    };
+
+    /* =========================================================
+       3. FLOATING STARS
+       ========================================================= */
+    games.stars = {
+        title: "Floating Stars", emoji: "⭐", tone: "dark",
+        desc: "Touch the drifting stars and listen to them sing.",
+        hint: "Touch or hover over the stars",
+        bg: "linear-gradient(180deg, #0a0e2a 0%, #1a1c4d 55%, #35255c 100%)",
+        start(g) {
+            const ctx = g.ctx;
+            const mk = rgb => {
+                const c = document.createElement("canvas"); c.width = c.height = 64;
+                const x = c.getContext("2d");
+                const gl = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+                gl.addColorStop(0, `rgba(${rgb},.6)`); gl.addColorStop(1, `rgba(${rgb},0)`);
+                x.fillStyle = gl; x.fillRect(0, 0, 64, 64);
+                x.fillStyle = "rgba(255,255,255,.96)";
+                x.beginPath();
+                for (let i = 0; i < 10; i++) {
+                    const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 6 : 14;
+                    const px = 32 + Math.cos(a) * r, py = 32 + Math.sin(a) * r;
+                    i ? x.lineTo(px, py) : x.moveTo(px, py);
+                }
+                x.closePath(); x.fill();
+                return c;
+            };
+            const sprites = [mk("255,226,150"), mk("255,170,215"), mk("190,180,255")];
+            let stars = [], dust = [], sparks = [], shoot = null, shootIn = 4;
+
+            function spawn(s, initial) {
+                s.x = rand(0, g.w);
+                s.y = initial ? rand(0, g.h) : g.h + 40;
+                s.r = rand(0.55, 1.15);
+                s.vy = rand(6, 16);
+                s.ph = rand(0, TAU);
+                s.amp = rand(6, 22);
+                s.spr = sprites[Math.floor(Math.random() * 3)];
+                s.life = 0; s.touched = false;
+                s.fade = initial ? 1 : 0;
+                return s;
+            }
+
+            function build() {
+                const n = clamp(Math.round(g.w * g.h / 12000), 16, 60);
+                stars = Array.from({ length: n }, () => spawn({}, true));
+                dust = Array.from({ length: clamp(Math.round(g.w * g.h / 5500), 60, 200) }, () => ({
+                    x: rand(0, g.w), y: rand(0, g.h), p: rand(0, TAU), sp: rand(0.4, 1.6), a: rand(0.25, 0.8)
+                }));
+            }
+            g.onResize(build);
+            build();
+
+            function burst(x, y, n, speed = 70) {
+                for (let i = 0; i < n; i++) {
+                    const a = rand(0, TAU), v = rand(speed * 0.3, speed);
+                    sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: rand(0.6, 1.3), spr: sprites[i % 3] });
+                }
+                if (sparks.length > 260) sparks.splice(0, sparks.length - 260);
+            }
+
+            function touch(x, y) {
+                for (const s of stars) {
+                    if (s.touched) continue;
+                    if (Math.hypot(s.x - x, s.y - y) < 26 * s.r + 16) {
+                        s.touched = true;
+                        const idx = clamp(Math.floor(s.x / g.w * 12), 0, 11);
+                        g.snd.note(idx + 2, 0.12);
+                        burst(s.x, s.y, 12);
+                    }
+                }
+            }
+
+            g.pointer({
+                down(p) {
+                    touch(p.x, p.y);
+                    if (stars.length < 90) {
+                        const s = spawn({}, false);
+                        s.x = p.x; s.y = p.y; s.fade = 1; s.touched = true;
+                        stars.push(s);
+                        g.snd.note(Math.floor(p.x / g.w * 12) + 2, 0.1);
+                        burst(p.x, p.y, 10);
+                    }
+                },
+                move(p) { touch(p.x, p.y); }
+            });
+
+            g.loop((dt, t) => {
+                ctx.clearRect(0, 0, g.w, g.h);
+                ctx.globalCompositeOperation = "lighter";
+
+                for (const d of dust) {
+                    const a = d.a * (0.5 + 0.5 * Math.sin(t * d.sp + d.p));
+                    ctx.fillStyle = `rgba(255,240,255,${a})`;
+                    ctx.fillRect(d.x, d.y, 1.6, 1.6);
+                }
+
+                shootIn -= dt;
+                if (shootIn <= 0 && !shoot) {
+                    shoot = { x: rand(g.w * 0.4, g.w * 1.05), y: rand(-20, g.h * 0.3), t: 0 };
+                    shootIn = rand(7, 12);
+                    g.snd.tone(1318, 1.4, 0.04, "sine", 0.8);
+                }
+                if (shoot) {
+                    shoot.t += dt;
+                    const sp = Math.max(g.w, g.h) * 0.9;
+                    const hx = shoot.x - sp * shoot.t * 0.8, hy = shoot.y + sp * shoot.t * 0.45;
+                    const tx = hx + 150, ty = hy - 84;
+                    const gr = ctx.createLinearGradient(hx, hy, tx, ty);
+                    gr.addColorStop(0, `rgba(255,255,255,${clamp(1 - shoot.t, 0, 1)})`);
+                    gr.addColorStop(1, "rgba(255,255,255,0)");
+                    ctx.strokeStyle = gr; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+                    ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(tx, ty); ctx.stroke();
+                    if (shoot.t > 1) shoot = null;
+                }
+
+                for (let i = stars.length - 1; i >= 0; i--) {
+                    const s = stars[i];
+                    if (s.touched) {
+                        s.life += dt;
+                        s.y -= (s.vy + s.life * 70) * dt;
+                        if (s.life > 2.4) {
+                            if (stars.length > 60) { stars.splice(i, 1); continue; }
+                            spawn(s, false); continue;
+                        }
+                    } else {
+                        s.y -= s.vy * dt;
+                        s.fade = Math.min(1, s.fade + dt * 0.6);
+                        if (s.y < -40) { spawn(s, false); continue; }
+                    }
+                    const x = s.x + Math.sin(t * 0.5 + s.ph) * s.amp;
+                    const tw = 0.75 + 0.25 * Math.sin(t * 2 + s.ph * 3);
+                    let scale = s.r, alpha = s.fade * tw;
+                    if (s.touched) {
+                        const k = s.life / 2.4;
+                        scale *= 1 + 1.1 * Math.sin(Math.min(1, k * 2.2) * Math.PI / 2);
+                        alpha = (1 - k * k) * 1;
+                    }
+                    ctx.globalAlpha = clamp(alpha, 0, 1);
+                    const sz = 64 * scale * 0.75;
+                    ctx.save();
+                    ctx.translate(x, s.y);
+                    ctx.rotate(Math.sin(t * 0.4 + s.ph) * 0.25);
+                    ctx.drawImage(s.spr, -sz / 2, -sz / 2, sz, sz);
+                    ctx.restore();
+                }
+
+                for (let i = sparks.length - 1; i >= 0; i--) {
+                    const p = sparks[i];
+                    p.life += dt;
+                    if (p.life > p.max) { sparks.splice(i, 1); continue; }
+                    p.x += p.vx * dt; p.y += p.vy * dt;
+                    p.vx *= 0.97; p.vy = p.vy * 0.97 + 10 * dt;
+                    ctx.globalAlpha = 1 - p.life / p.max;
+                    ctx.drawImage(p.spr, p.x - 8, p.y - 8, 16, 16);
+                }
+                ctx.globalAlpha = 1;
+                ctx.globalCompositeOperation = "source-over";
+            });
+        }
+    };
+
+    /* =========================================================
+       4. BREATHING EXERCISE
+       ========================================================= */
+    games.breath = {
+        title: "Breathing", emoji: "🌬️", tone: "dark",
+        desc: "Follow the glowing circle. Breathe in as it grows, out as it fades.",
+        hint: "Breathe with the circle. There's nothing to do but relax.",
+        bg: "radial-gradient(circle at 50% 45%, #3a2a6e 0%, #1c1648 55%, #0d0a2b 100%)",
+        start(g) {
+            const ctx = g.ctx;
+            const label = document.createElement("div");
+            label.className = "breath-label";
+            g.add(label);
+
+            const patterns = {
+                gentle: [["Breathe in", 4, "in"], ["Hold", 2, "hold"], ["Breathe out", 6, "out"]],
+                deep:   [["Breathe in", 4, "in"], ["Hold", 7, "hold"], ["Breathe out", 8, "out"]],
+                box:    [["Breathe in", 4, "in"], ["Hold", 4, "hold"], ["Breathe out", 4, "out"], ["Hold", 4, "hold"]]
+            };
+            let pat = patterns.gentle, idx = 0, t = 0, from = 0, scale = 0;
+
+            function setStep() {
+                label.textContent = pat[idx][0];
+                label.classList.remove("swap"); void label.offsetWidth; label.classList.add("swap");
+            }
+            setStep();
+
+            g.pills([["gentle", "Gentle 4·2·6"], ["deep", "Deep 4·7·8"], ["box", "Box 4·4·4·4"]], "gentle", key => {
+                pat = patterns[key]; idx = 0; t = 0; from = scale; setStep();
+            });
+
+            const pad = g.snd.pad();
+            const motes = Array.from({ length: 16 }, (_, i) => ({ a: i / 16 * TAU, d: rand(1.2, 1.7), s: rand(0.04, 0.12), z: rand(2, 5) }));
+
+            g.loop((dt, time) => {
+                const [, dur, type] = pat[idx];
+                t += dt;
+                const k = Math.min(1, t / dur), e = easeInOut(k);
+                if (type === "in") scale = from + (1 - from) * e;
+                else if (type === "out") scale = from * (1 - e);
+                if (t >= dur) { idx = (idx + 1) % pat.length; t = 0; from = scale; setStep(); }
+
+                pad.set(scale);
+
+                const cx = g.w / 2, cy = g.h * 0.47;
+                const base = Math.min(g.w, g.h) * 0.3;
+                const R = base * (0.42 + 0.58 * scale);
+
+                ctx.clearRect(0, 0, g.w, g.h);
+                ctx.globalCompositeOperation = "lighter";
+
+                for (const [m, a] of [[2.3, 0.1], [1.75, 0.16], [1.35, 0.22]]) {
+                    const gr = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * m);
+                    gr.addColorStop(0, `rgba(255,160,215,${a})`);
+                    gr.addColorStop(0.6, `rgba(160,130,255,${a * 0.5})`);
+                    gr.addColorStop(1, "rgba(120,100,255,0)");
+                    ctx.fillStyle = gr;
+                    ctx.beginPath(); ctx.arc(cx, cy, R * m, 0, TAU); ctx.fill();
+                }
+
+                const core = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.3, R * 0.1, cx, cy, R);
+                core.addColorStop(0, "rgba(255,240,250,.9)");
+                core.addColorStop(0.55, "rgba(255,150,205,.55)");
+                core.addColorStop(1, "rgba(170,130,255,.3)");
+                ctx.fillStyle = core;
+                ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+                ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+
+                for (const m of motes) {
+                    const a = m.a + time * m.s, d = R * m.d + Math.sin(time * 0.7 + m.a * 3) * 8;
+                    ctx.fillStyle = "rgba(255,225,245,.7)";
+                    ctx.beginPath(); ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, m.z * (0.6 + scale * 0.5), 0, TAU); ctx.fill();
+                }
+                ctx.globalCompositeOperation = "source-over";
+                label.style.top = (cy / g.h * 100) + "%";
+            });
+
+            return () => pad.stop();
+        }
+    };
+
+    /* =========================================================
+       5. CALMING RAIN
+       ========================================================= */
+    games.rain = {
+        title: "Calming Rain", emoji: "🌧️", tone: "dark",
+        desc: "Watch the rain ripple across still water. Touch it to make your own.",
+        hint: "Tap or drag on the water",
+        bg: "linear-gradient(180deg, #2a3452 0%, #46557a 52%, #1f2a47 52.2%, #121a30 100%)",
+        start(g) {
+            const ctx = g.ctx;
+            const levels = { drizzle: [45, 0.16], steady: [120, 0.3], downpour: [300, 0.5] };
+            let level = "steady", drops = [], ripples = [], acc = 0, lastTouch = 0;
+            const snd = g.snd.rain();
+            snd.set(levels.steady[1]);
+
+            g.pills([["drizzle", "Drizzle"], ["steady", "Steady"], ["downpour", "Downpour"]], "steady", k => {
+                level = k; snd.set(levels[k][1]);
+            });
+
+            const horizon = () => g.h * 0.52;
+
+            function newDrop() {
+                const hz = horizon(), z = Math.pow(Math.random(), 0.8);
+                const ty = hz + (g.h - hz) * z + 4;
+                const len = 10 + 24 * z, v = 520 + 780 * z;
+                drops.push({ x: rand(-30, g.w + 90), y: -len, ty, z, len, v });
+            }
+
+            function ripple(x, y, z, R, dur, delay = 0) {
+                if (ripples.length > 240) ripples.shift();
+                ripples.push({ x, y, z, R, dur, t: -delay });
+            }
+
+            function touch(p, big) {
+                const y = Math.max(p.y, horizon() + 18);
+                const z = (y - horizon()) / (g.h - horizon());
+                const R = 60 + 50 * z;
+                ripple(p.x, y, 0.8, R, 2.4);
+                if (big) { ripple(p.x, y, 0.8, R * 0.8, 2.4, 0.22); ripple(p.x, y, 0.8, R * 0.55, 2.2, 0.44); }
+                g.snd.plink(0.09);
+            }
+
+            g.pointer({
+                down(p) { touch(p, true); lastTouch = performance.now(); },
+                move(p) {
+                    if (!p.pressed) return;
+                    const n = performance.now();
+                    if (n - lastTouch > 70) { lastTouch = n; touch(p, false); }
+                }
+            });
+
+            g.loop(dt => {
+                const rate = levels[level][0] * clamp(g.w * g.h / 900000, 0.5, 2);
+                acc += rate * dt;
+                while (acc >= 1 && drops.length < 700) { acc -= 1; newDrop(); }
+                acc = Math.min(acc, 3);
+
+                ctx.clearRect(0, 0, g.w, g.h);
+
+                // streaks, batched in two passes (far / near)
+                for (const near of [false, true]) {
+                    ctx.beginPath();
+                    for (let i = drops.length - 1; i >= 0; i--) {
+                        const d = drops[i];
+                        if ((d.z > 0.5) !== near) continue;
+                        ctx.moveTo(d.x, d.y);
+                        ctx.lineTo(d.x + d.len * 0.12, d.y - d.len);
+                    }
+                    ctx.strokeStyle = near ? "rgba(200,220,255,.5)" : "rgba(190,210,255,.28)";
+                    ctx.lineWidth = near ? 1.4 : 0.9;
+                    ctx.stroke();
+                }
+
+                for (let i = drops.length - 1; i >= 0; i--) {
+                    const d = drops[i];
+                    d.y += d.v * dt; d.x -= d.v * 0.12 * dt;
+                    if (d.y >= d.ty) {
+                        ripple(d.x, d.ty, d.z, 8 + 24 * d.z, 0.9 + d.z * 0.9);
+                        drops.splice(i, 1);
+                    }
+                }
+
+                ctx.lineWidth = 1.2;
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    const r = ripples[i];
+                    r.t += dt;
+                    if (r.t < 0) continue;
+                    const k = r.t / r.dur;
+                    if (k >= 1) { ripples.splice(i, 1); continue; }
+                    const a = (1 - k) * (0.25 + r.z * 0.4);
+                    const rx = r.R * easeOut(k);
+                    ctx.strokeStyle = `rgba(205,225,255,${a})`;
+                    ctx.beginPath(); ctx.ellipse(r.x, r.y, rx, rx * 0.3, 0, 0, TAU); ctx.stroke();
+                    if (k > 0.18) {
+                        const rx2 = r.R * easeOut(k - 0.18) * 0.7;
+                        ctx.strokeStyle = `rgba(205,225,255,${a * 0.6})`;
+                        ctx.beginPath(); ctx.ellipse(r.x, r.y, rx2, rx2 * 0.3, 0, 0, TAU); ctx.stroke();
+                    }
+                }
+            });
+
+            return () => snd.stop();
+        }
+    };
+
+    /* =========================================================
+       6. FIREFLIES
+       ========================================================= */
+    games.fireflies = {
+        title: "Fireflies", emoji: "✨", tone: "dark",
+        desc: "Hold to call the fireflies close. Tap to make them sparkle.",
+        hint: "Hold to attract · tap to sparkle",
+        bg: "linear-gradient(180deg, #080c26 0%, #151c4a 50%, #2a2a5a 78%, #3b2f57 100%)",
+        start(g) {
+            const ctx = g.ctx;
+            const glow = document.createElement("canvas"); glow.width = glow.height = 64;
+            {
+                const x = glow.getContext("2d");
+                const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+                gr.addColorStop(0, "rgba(255,255,200,1)");
+                gr.addColorStop(0.18, "rgba(230,255,130,.7)");
+                gr.addColorStop(0.5, "rgba(170,255,120,.18)");
+                gr.addColorStop(1, "rgba(170,255,120,0)");
+                x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+            }
+            const hills = document.createElement("canvas");
+            let flies = [], sparks = [];
+            const holds = new Map();
+
+            function paintHills(w, h, d) {
+                hills.width = w * d; hills.height = h * d;
+                const x = hills.getContext("2d");
+                x.setTransform(d, 0, 0, d, 0, 0);
+                const layer = (base, amp, f, col, seed) => {
+                    x.fillStyle = col;
+                    x.beginPath(); x.moveTo(0, h);
+                    for (let i = 0; i <= w; i += 8)
+                        x.lineTo(i, h * base - Math.sin(i / w * f + seed) * amp - Math.sin(i / w * f * 2.3 + seed * 2) * amp * 0.35);
+                    x.lineTo(w, h); x.closePath(); x.fill();
+                };
+                layer(0.82, h * 0.05, 4.2, "#10152f", 1);
+                layer(0.9, h * 0.045, 3.1, "#0a0e22", 4);
+                // tufts of grass
+                x.strokeStyle = "#070a1a"; x.lineWidth = 1.6; x.lineCap = "round";
+                for (let i = 0; i < w; i += 14) {
+                    const gy = h * 0.93 + Math.random() * h * 0.07, gh = rand(8, 20);
+                    x.beginPath(); x.moveTo(i, gy); x.quadraticCurveTo(i + rand(-4, 4), gy - gh * 0.6, i + rand(-8, 8), gy - gh); x.stroke();
+                }
+            }
+
+            function mkFly(x, y) {
+                return { x, y, vx: 0, vy: 0, a: rand(0, TAU), ph: rand(0, TAU), sp: rand(0.6, 1.2), sz: rand(0.7, 1.2), fl: 0 };
+            }
+
+            function build() {
+                paintHills(g.w, g.h, g.dpr);
+                const n = clamp(Math.round(g.w * g.h / 26000), 22, 52);
+                flies = Array.from({ length: n }, () => mkFly(rand(0, g.w), rand(g.h * 0.12, g.h * 0.85)));
+            }
+            g.onResize(build);
+            build();
+
+            function burst(x, y) {
+                for (let i = 0; i < 12; i++) {
+                    const a = rand(0, TAU), v = rand(30, 120);
+                    sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: rand(0.5, 1.1) });
+                }
+            }
+
+            function flare(x, y) {
+                const R = Math.min(g.w, g.h) * 0.4;
+                for (const f of flies) {
+                    const dx = f.x - x, dy = f.y - y, d = Math.hypot(dx, dy);
+                    if (d < R) {
+                        f.fl = 1;
+                        const push = (1 - d / R) * 240 / (d + 1);
+                        f.vx += dx * push; f.vy += dy * push;
+                    }
+                }
+                if (flies.length < 70) for (let i = 0; i < 3; i++) { const f = mkFly(x + rand(-20, 20), y + rand(-20, 20)); f.fl = 1; flies.push(f); }
+                burst(x, y);
+                g.snd.note(Math.floor(rand(5, 12)), 0.1);
+            }
+
+            g.pointer({
+                down(p) { holds.set(p.id, { x: p.x, y: p.y, t: performance.now(), d: 0, px: p.x, py: p.y }); },
+                move(p) {
+                    const h = holds.get(p.id);
+                    if (h) { h.d += Math.hypot(p.x - h.px, p.y - h.py); h.px = h.x = p.x; h.py = h.y = p.y; }
+                },
+                up(p) {
+                    const h = holds.get(p.id);
+                    holds.delete(p.id);
+                    if (h && performance.now() - h.t < 280 && h.d < 14) flare(p.x, p.y);
+                }
+            });
+
+            g.loop((dt, t) => {
+                const R = Math.min(g.w, g.h) * 0.55;
+                for (const f of flies) {
+                    f.a += (Math.random() - 0.5) * 3 * dt;
+                    const spd = 24 * f.sp;
+                    f.vx += (Math.cos(f.a) * spd - f.vx) * dt * 0.9;
+                    f.vy += (Math.sin(f.a) * spd - f.vy) * dt * 0.9;
+
+                    // keep them in the air
+                    if (f.x < 20) f.vx += 60 * dt; else if (f.x > g.w - 20) f.vx -= 60 * dt;
+                    if (f.y < g.h * 0.08) f.vy += 60 * dt; else if (f.y > g.h * 0.86) f.vy -= 70 * dt;
+
+                    for (const h of holds.values()) {
+                        const dx = h.x - f.x, dy = h.y - f.y, d = Math.hypot(dx, dy) || 1;
+                        if (d < R) {
+                            const k = (1 - d / R);
+                            f.vx += (dx / d * 220 + (-dy / d) * 120) * k * dt;
+                            f.vy += (dy / d * 220 + (dx / d) * 120) * k * dt;
+                            f.vx *= 1 - 0.8 * dt; f.vy *= 1 - 0.8 * dt;
+                        }
+                    }
+                    f.x += f.vx * dt; f.y += f.vy * dt;
+                    f.fl = Math.max(0, f.fl - dt * 1.4);
+                }
+
+                ctx.clearRect(0, 0, g.w, g.h);
+                ctx.globalCompositeOperation = "lighter";
+                for (const f of flies) {
+                    const p = 0.5 + 0.5 * Math.sin(t * (0.9 + f.sp * 0.6) + f.ph);
+                    const a = clamp(0.25 + 0.75 * p * p + f.fl, 0, 1);
+                    const sz = 46 * f.sz * (1 + f.fl * 1.3);
+                    ctx.globalAlpha = a;
+                    ctx.drawImage(glow, f.x - sz / 2, f.y - sz / 2, sz, sz);
+                }
+                for (let i = sparks.length - 1; i >= 0; i--) {
+                    const s = sparks[i];
+                    s.life += dt;
+                    if (s.life > s.max) { sparks.splice(i, 1); continue; }
+                    s.x += s.vx * dt; s.y += s.vy * dt; s.vx *= 0.96; s.vy *= 0.96;
+                    ctx.globalAlpha = 1 - s.life / s.max;
+                    ctx.drawImage(glow, s.x - 7, s.y - 7, 14, 14);
+                }
+                ctx.globalAlpha = 1;
+                ctx.globalCompositeOperation = "source-over";
+                ctx.drawImage(hills, 0, 0, g.w, g.h);
+            });
+        }
+    };
+
+    /* =========================================================
+       SELECTION SCREEN
+       ========================================================= */
+    const cards = $("cards");
+    Object.entries(games).forEach(([id, def], i) => {
+        const b = document.createElement("button");
+        b.className = "card";
+        b.style.setProperty("--i", i);
+        b.innerHTML = `<span class="icon" style="background:${def.bg}">${def.emoji}</span>
+                       <span><strong>${def.title}</strong><span class="d">${def.desc}</span></span>`;
+        b.addEventListener("click", () => openGame(id));
+        cards.appendChild(b);
+    });
+
+    route();   // supports links like games.html#rain
+})();
+</script>
+</body>
+</html>
